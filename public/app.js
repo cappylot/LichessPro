@@ -3,7 +3,7 @@
  *
  * Two pages, both served from index.html:
  *   /       create a match
- *   /m/:id  run it — three guided steps, then the live game panel
+ *   /m/:id  run it — three guided steps, then the board (game.js) and the arbiter panels
  *
  * The match page builds its DOM once per phase and then PATCHES it in place.
  * That matters: during a bonus delivery the server pushes an update after every
@@ -13,70 +13,14 @@
  * typed, and make transitions impossible.
  */
 
-// ---------------------------------------------------------------------------
-// DOM helpers
-// ---------------------------------------------------------------------------
-
-/**
- * Create an element. Keys containing a dash (aria-*, data-*, role) go through
- * setAttribute; everything else is assigned as a DOM property.
- */
-const el = (tag, props = {}, ...children) => {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (key.includes('-') || key === 'role') node.setAttribute(key, value);
-    else node[key] = value;
-  }
-  append(node, children);
-  return node;
-};
-
-function append(node, children) {
-  for (const child of children.flat(Infinity)) {
-    if (child === null || child === undefined || child === false) continue;
-    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
-  }
-  return node;
-}
-
-const clear = (node) => {
-  while (node.firstChild) node.firstChild.remove();
-  return node;
-};
-
-const fill = (node, ...children) => append(clear(node), children);
-
-/** Set textContent only when it changed, so patching never disturbs the DOM. */
-const setText = (node, text) => {
-  const next = String(text);
-  if (node.textContent !== next) node.textContent = next;
-};
-
-const setClass = (node, name, on) => node.classList.toggle(name, Boolean(on));
-
-async function api(path, options = {}) {
-  const res = await fetch(path, {
-    headers: options.body ? { 'Content-Type': 'application/json' } : {},
-    ...options,
-  });
-  const payload = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(payload.error || `Request failed (${res.status})`);
-  return payload;
-}
+import { api, clear, el, fill, setClass, setText } from './dom.js';
+import { buildPlayPanel } from './game.js';
+import { applySavedPrefs } from './prefs.js';
+import { mountSettings } from './settings.js';
 
 // ---------------------------------------------------------------------------
 // Formatting
 // ---------------------------------------------------------------------------
-
-function formatClock(ms) {
-  if (ms === null || ms === undefined) return '—';
-  const total = Math.max(0, Math.round(ms / 1000));
-  const pad = (n) => String(n).padStart(2, '0');
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
-}
 
 const duration = (seconds) => {
   if (seconds % 60 === 0) return `${seconds / 60} min`;
@@ -531,44 +475,6 @@ function colourSummary(match) {
 // Match page — live game
 // ---------------------------------------------------------------------------
 
-const LOW_CLOCK_MS = 60_000;
-
-const STATUS_TEXT = {
-  created: 'starting',
-  started: 'in progress',
-  outoftime: 'flagged',
-  timeout: 'timed out',
-  mate: 'checkmate',
-  resign: 'resignation',
-  aborted: 'aborted',
-  stalemate: 'stalemate',
-  draw: 'draw',
-};
-
-function buildClock(color) {
-  const time = el('div', { className: 'clock-time', textContent: '—' });
-  const name = el('div', { className: 'clock-name', textContent: color });
-  const moves = el('div', { className: 'clock-moves', textContent: 'move 0' });
-  const root = el(
-    'div',
-    { className: `clock clock-${color}` },
-    el('div', { className: 'clock-head' }, el('span', { className: `swatch ${color}` }), name),
-    time,
-    moves,
-  );
-  return {
-    root,
-    update(match) {
-      const ms = match.clocks?.[color];
-      setText(time, formatClock(ms));
-      setText(name, match.players?.[color]?.username ?? color);
-      setText(moves, `move ${match.movesCompleted?.[color] ?? 0} completed`);
-      setClass(root, 'is-turn', match.sideToMove === color && match.gameStatus === 'started');
-      setClass(root, 'is-low', typeof ms === 'number' && ms < LOW_CLOCK_MS);
-    },
-  };
-}
-
 function buildDeliveries() {
   const list = el('div', { className: 'deliveries', role: 'status', 'aria-live': 'polite' });
   const empty = el('p', { className: 'hint', textContent: 'No bonus has come due yet.' });
@@ -663,9 +569,7 @@ function buildLog() {
 }
 
 function buildGameView(matchId) {
-  const openLink = el('a', { className: 'btn primary', target: '_blank', rel: 'noopener', textContent: 'Open on Lichess ↗' });
-  const clocks = { white: buildClock('white'), black: buildClock('black') };
-  const progress = el('div', { className: 'game-progress' });
+  const play = buildPlayPanel(matchId);
   const deliveries = buildDeliveries();
   const log = buildLog();
 
@@ -709,13 +613,7 @@ function buildGameView(matchId) {
   const root = el(
     'div',
     { className: 'stack' },
-    el(
-      'section',
-      { className: 'card' },
-      el('div', { className: 'card-head' }, el('h2', { textContent: 'Live game' }), openLink),
-      el('div', { className: 'clocks' }, clocks.white.root, clocks.black.root),
-      progress,
-    ),
+    play.root,
     el(
       'section',
       { className: 'card' },
@@ -730,16 +628,10 @@ function buildGameView(matchId) {
     root,
     update(state) {
       const { match, you } = state;
-      openLink.href = match.gameUrl ?? '#';
-      clocks.white.update(match);
-      clocks.black.update(match);
+      play.update(state);
       deliveries.update(match);
       log.update(match);
       override.hidden = !(match.status === 'live' && you);
-
-      const status = STATUS_TEXT[match.gameStatus] ?? match.gameStatus ?? 'starting';
-      const winner = match.winner ? ` · ${match.winner} won` : '';
-      setText(progress, `Ply ${match.plies} · ${status}${winner}`);
     },
   };
 }
@@ -792,6 +684,7 @@ function buildMatchShell(root, matchId) {
   const title = el('h1', { className: 'match-title' });
   const statusPill = el('span', { className: 'pill' });
   const meta = el('p', { className: 'match-meta' });
+  const openLink = el('a', { className: 'open-link', target: '_blank', rel: 'noopener', textContent: 'Open on Lichess ↗' });
   const alerts = el('div', { className: 'alerts' });
   const bodySlot = el('div');
 
@@ -800,7 +693,7 @@ function buildMatchShell(root, matchId) {
     el(
       'div',
       { className: 'page-head' },
-      el('div', { className: 'title-row' }, title, statusPill),
+      el('div', { className: 'title-row' }, title, statusPill, openLink),
       meta,
     ),
     alerts,
@@ -817,8 +710,13 @@ function buildMatchShell(root, matchId) {
       phase = nextPhase;
       view = nextPhase === 'game' ? buildGameView(matchId) : buildSetupView(matchId);
       fill(bodySlot, view.root);
+      document.body.classList.toggle('has-board', nextPhase === 'game');
+      // The start button sits at the bottom of the setup page; show the whole board.
+      if (nextPhase === 'game') window.scrollTo(0, 0);
     }
 
+    openLink.hidden = !match.gameUrl;
+    if (match.gameUrl) openLink.href = match.gameUrl;
     setText(title, match.specLabel);
     setText(statusPill, match.status.replace(/-/g, ' '));
     setClass(statusPill, 'live', match.status === 'live');
@@ -870,6 +768,9 @@ function subscribe(matchId, update) {
   });
   // EventSource reconnects on its own; the next push re-syncs the whole state.
 }
+
+applySavedPrefs();
+mountSettings(document.querySelector('.topbar'));
 
 const root = document.getElementById('root');
 const matchId = window.location.pathname.startsWith('/m/') ? window.location.pathname.slice(3) : null;

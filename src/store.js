@@ -103,6 +103,19 @@ export function publicView(match) {
     gameStatus: match.gameStatus ?? null,
     winner: match.winner ?? null,
     players: match.players ?? null,
+    // Everything about the position and clocks is as Lichess last reported it.
+    // `clockAgeMs` is how long ago that was, sent as an age rather than a
+    // timestamp so the browser's own clock never enters into it.
+    stream: match.stream ?? null,
+    moves: match.moves ?? '',
+    clockAgeMs: match.clocksAt ? Math.max(0, Date.now() - match.clocksAt) : 0,
+    firstMoveMs: match.firstMoveMs ?? null,
+    drawOffer: match.drawOffer ?? null,
+    takebackOffer: match.takebackOffer ?? null,
+    opponentGone: match.opponentGone
+      ? { claimInMs: match.opponentGone.claimAt === null ? null : Math.max(0, match.opponentGone.claimAt - Date.now()) }
+      : null,
+    official: match.official ?? null,
     plies: match.plies ?? 0,
     movesCompleted: match.movesCompleted ?? { white: 0, black: 0 },
     sideToMove: match.sideToMove ?? 'white',

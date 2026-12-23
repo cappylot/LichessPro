@@ -8,7 +8,7 @@
  * against quitting mid-game, and a rule that sends outside links to the real
  * browser.
  */
-import { app, BrowserWindow, Menu, Tray, dialog, nativeImage, shell } from 'electron';
+import { app, BrowserWindow, Menu, Tray, dialog, nativeImage, session, shell } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startServer } from '../src/server.js';
@@ -54,7 +54,7 @@ async function main() {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 900,
+    width: 1180, // room for the board with the clocks and move list beside it
     height: 940,
     minWidth: 420,
     minHeight: 480,
@@ -62,7 +62,15 @@ function createWindow() {
     backgroundColor: '#14130f',
     title: 'LichessPro',
     icon: process.platform === 'linux' ? asset('icon.png') : undefined,
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      // Moves and the low-time warning must be heard with the window hidden in
+      // the tray, including right after launch, before anything is clicked.
+      autoplayPolicy: 'no-user-gesture-required',
+      backgroundThrottling: false,
+    },
   });
 
   win.once('ready-to-show', () => win.show());
@@ -222,6 +230,8 @@ async function shutdown() {
   instance = null;
   try {
     await closing?.close();
+    // app.exit() skips the usual cookie write, and preferences live in one.
+    await session.defaultSession.cookies.flushStore();
   } catch {
     // nothing useful left to do; we are exiting either way
   }

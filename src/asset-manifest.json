@@ -1,0 +1,1485 @@
+{
+ "commit": "a4c507bdc016eb3a74fdec4f8d8418fa16cdf0ba",
+ "files": {
+  "board/svg/chessboart.svg": {
+   "source": "public/images/board/svg/chessboart.svg",
+   "sha256": "38b8df70a28bc87119e960f28ac14c48ecefe7be0198918a414e6954b828645f"
+  },
+  "piece/alpha/wK.svg": {
+   "source": "public/piece/alpha/wK.svg",
+   "sha256": "5a697a3b5b245135e04a34927913df7928fc04f3254908c425a0198568867fcb"
+  },
+  "piece/alpha/wQ.svg": {
+   "source": "public/piece/alpha/wQ.svg",
+   "sha256": "d483109640d6ddc13c840a5b124a3ac4ed5753afffc88747d81c3cc68fa945bc"
+  },
+  "piece/alpha/wR.svg": {
+   "source": "public/piece/alpha/wR.svg",
+   "sha256": "273d91461dc90f4e644972464cdfad49e29c5fc05dd4345dfb16867e0933aa81"
+  },
+  "piece/alpha/wB.svg": {
+   "source": "public/piece/alpha/wB.svg",
+   "sha256": "4c185916b0e9b163f540aaeba762f7dc3f93295ed922e3681e8e2126a97eb413"
+  },
+  "piece/alpha/wN.svg": {
+   "source": "public/piece/alpha/wN.svg",
+   "sha256": "64d597b5902a1e0e5d3b5289a9d9013e93a04f6f85879607f04f6bf5dda9deaf"
+  },
+  "piece/alpha/wP.svg": {
+   "source": "public/piece/alpha/wP.svg",
+   "sha256": "ee1c0be8c248d79e2529e9a922c54a3e8f76d4f03ed1271a03a160c5651d8148"
+  },
+  "piece/alpha/bK.svg": {
+   "source": "public/piece/alpha/bK.svg",
+   "sha256": "ef96c6fc2bef56adf13c5fb3a98a4148e73a72117aaebc9bf9c8e83e0b836b66"
+  },
+  "piece/alpha/bQ.svg": {
+   "source": "public/piece/alpha/bQ.svg",
+   "sha256": "bf26b6cffe77050df00846a24590df9be166c18807d1a16554fdd4d3f5d22bdb"
+  },
+  "piece/alpha/bR.svg": {
+   "source": "public/piece/alpha/bR.svg",
+   "sha256": "3b57773f1729db220eae246bdc74bfb0b8edcb2a4063e849748288f9481005d8"
+  },
+  "piece/alpha/bB.svg": {
+   "source": "public/piece/alpha/bB.svg",
+   "sha256": "d380ce9c3958e4c1a69c73586a5822a2cf332f136bd248188b0b577471bd0c12"
+  },
+  "piece/alpha/bN.svg": {
+   "source": "public/piece/alpha/bN.svg",
+   "sha256": "cb5efc8318507d2103a252dbf342a2ad9ec997e803bc14ab8614f0d8cff78c13"
+  },
+  "piece/alpha/bP.svg": {
+   "source": "public/piece/alpha/bP.svg",
+   "sha256": "5345f64c0aef191adf8eec21a2620f33d6fca72fd8b28b928acba0088f911d13"
+  },
+  "piece/chess7/wK.svg": {
+   "source": "public/piece/chess7/wK.svg",
+   "sha256": "e6b4181c5ba1f2cae9bddeb167d7135e4b6009a24077b2c249f24afca5645319"
+  },
+  "piece/chess7/wQ.svg": {
+   "source": "public/piece/chess7/wQ.svg",
+   "sha256": "c5e7b9dfd133ecdde704002534ca82e8ce93da3e3cb3ef68ab8782ab1899b787"
+  },
+  "piece/chess7/wR.svg": {
+   "source": "public/piece/chess7/wR.svg",
+   "sha256": "f2ebe26aa0627805198d412804e9fd4a42c1a1f4a90324323d7690141acf512e"
+  },
+  "piece/chess7/wB.svg": {
+   "source": "public/piece/chess7/wB.svg",
+   "sha256": "e8b758acc9d3b067f7c49f00103314feaf86db20bf1d1f85e6c394cc93aa775d"
+  },
+  "piece/chess7/wN.svg": {
+   "source": "public/piece/chess7/wN.svg",
+   "sha256": "a5005932243e92bd41e1b1e5af3323227b41ab9b2d6d42db38d56fea45e3539f"
+  },
+  "piece/chess7/wP.svg": {
+   "source": "public/piece/chess7/wP.svg",
+   "sha256": "bc516efc65f771a7abb2c058566929f24e69d19ef31fe7d921e69c3813daa56b"
+  },
+  "piece/chess7/bK.svg": {
+   "source": "public/piece/chess7/bK.svg",
+   "sha256": "05d9df744ca363db616ea8c268ad026f5c7c1335e866e7c8b3892c27a1faa233"
+  },
+  "piece/chess7/bQ.svg": {
+   "source": "public/piece/chess7/bQ.svg",
+   "sha256": "fe80214dc8cf10704f09ca9cadf57e6a0830e2017d3b50eccd7af0ddd2afb093"
+  },
+  "piece/chess7/bR.svg": {
+   "source": "public/piece/chess7/bR.svg",
+   "sha256": "bc36ce0edcdf07c25a23924f41042c6e2ca3c83d1f7816af850ca3969de3c92a"
+  },
+  "piece/chess7/bB.svg": {
+   "source": "public/piece/chess7/bB.svg",
+   "sha256": "6b365fe5664703fe8fc5372b2666923d150c089398869d37ea92eaa7d6dc38a9"
+  },
+  "piece/chess7/bN.svg": {
+   "source": "public/piece/chess7/bN.svg",
+   "sha256": "6a3581c8d6ed2661fbd5bb6a97772b982ab63ce794ec3fb96ea2e3af0ba922c7"
+  },
+  "piece/chess7/bP.svg": {
+   "source": "public/piece/chess7/bP.svg",
+   "sha256": "04a548840515ebb42e08e88c832f2434d15faa9e121c108e1be437d1b4ef4e47"
+  },
+  "piece/reillycraig/wK.svg": {
+   "source": "public/piece/reillycraig/wK.svg",
+   "sha256": "67328c5dc3f968456166025b04ff23a3a4d17411b2e0e3d470433218af6796fd"
+  },
+  "piece/reillycraig/wQ.svg": {
+   "source": "public/piece/reillycraig/wQ.svg",
+   "sha256": "d21df0dc13a2559a4a4484406e4cd9da1362485c58eaeba3240b3b07e3a83065"
+  },
+  "piece/reillycraig/wR.svg": {
+   "source": "public/piece/reillycraig/wR.svg",
+   "sha256": "ba8fc638045bde563effdb3d837ee66362a491949e08ac3e784a86d125aa021e"
+  },
+  "piece/reillycraig/wB.svg": {
+   "source": "public/piece/reillycraig/wB.svg",
+   "sha256": "745a5b21b7afce7cd8c5f4c98c441d4e32d1b23fb0e2c624c81b7d5e77b7615f"
+  },
+  "piece/reillycraig/wN.svg": {
+   "source": "public/piece/reillycraig/wN.svg",
+   "sha256": "a43faccde13dc0949d26f91b6a77680f1dc10076a0494999b68fa8347b567772"
+  },
+  "piece/reillycraig/wP.svg": {
+   "source": "public/piece/reillycraig/wP.svg",
+   "sha256": "0e155aa75f3b462dad5bbdfd18f58363abe61f498050d62dc23f2c9b2662f1e0"
+  },
+  "piece/reillycraig/bK.svg": {
+   "source": "public/piece/reillycraig/bK.svg",
+   "sha256": "aa2acde992d585bc9c2aba1983e0ff58e8ad2bda14ce08eadaef6ea936398a44"
+  },
+  "piece/reillycraig/bQ.svg": {
+   "source": "public/piece/reillycraig/bQ.svg",
+   "sha256": "6c71318d4c52192ab13880e30b581c7d227899f14b647b220fe7c9db7ebfd6b0"
+  },
+  "piece/reillycraig/bR.svg": {
+   "source": "public/piece/reillycraig/bR.svg",
+   "sha256": "44446d869c7a463683e10f37fc10cfcb6ed767a4fd76d89e0f4a22349a65054c"
+  },
+  "piece/reillycraig/bB.svg": {
+   "source": "public/piece/reillycraig/bB.svg",
+   "sha256": "5375a25448f4e7eaf62e28589a4517af23c73286ba923e4813838613643af919"
+  },
+  "piece/reillycraig/bN.svg": {
+   "source": "public/piece/reillycraig/bN.svg",
+   "sha256": "1f46d4cd4a8a0bc8f03483d82d2279b5055353c41140b1233c279ac2d916671d"
+  },
+  "piece/reillycraig/bP.svg": {
+   "source": "public/piece/reillycraig/bP.svg",
+   "sha256": "d65711501752f94a09fef56d2511ca495b085b4e6e0cd0dfb84ae1376e7d56de"
+  },
+  "piece/companion/wK.svg": {
+   "source": "public/piece/companion/wK.svg",
+   "sha256": "f1d2063fb6d86e99d7684b5ab6ce31d53b9b0d87134f9032902d4ead01a9b0d0"
+  },
+  "piece/companion/wQ.svg": {
+   "source": "public/piece/companion/wQ.svg",
+   "sha256": "f3f131c181fbbfb2c21fde4a5111321dc2415c614acb85532a1d7644e5d7cd35"
+  },
+  "piece/companion/wR.svg": {
+   "source": "public/piece/companion/wR.svg",
+   "sha256": "787792f1b582ce79327707e2448bc206db2262212a7cfef0f3cf44a07d06aa2b"
+  },
+  "piece/companion/wB.svg": {
+   "source": "public/piece/companion/wB.svg",
+   "sha256": "73f7aba84c8d0cca8cb1bac472c358166c804c32196491ed839d362d5934af04"
+  },
+  "piece/companion/wN.svg": {
+   "source": "public/piece/companion/wN.svg",
+   "sha256": "b09e059d93f9a011392a5a1d0d923aa0abf32e706804821189cc61dae926b2af"
+  },
+  "piece/companion/wP.svg": {
+   "source": "public/piece/companion/wP.svg",
+   "sha256": "38711372e52ac386ed53dc1015ecac6ec63db54bd2faa7a287eb64bf32cc42c4"
+  },
+  "piece/companion/bK.svg": {
+   "source": "public/piece/companion/bK.svg",
+   "sha256": "206de5a14c85cdace7b91bc92412a5849c2bfee563a0342037d07ccf32927f72"
+  },
+  "piece/companion/bQ.svg": {
+   "source": "public/piece/companion/bQ.svg",
+   "sha256": "ebc71beeb29e81d40d6756230281b72766a72a663d6de068fc49468dfccf35b8"
+  },
+  "piece/companion/bR.svg": {
+   "source": "public/piece/companion/bR.svg",
+   "sha256": "57c211c1b4cee5556a872785364c9a1129625fcc9a6e779b7a0a55275edb14cc"
+  },
+  "piece/companion/bB.svg": {
+   "source": "public/piece/companion/bB.svg",
+   "sha256": "6352b7245d2db05018aaaf2b39ef10e4ee6c1230280b37990a0968a8438cdfa0"
+  },
+  "piece/companion/bN.svg": {
+   "source": "public/piece/companion/bN.svg",
+   "sha256": "520e6d46379185a91519bd60b45a873f53d4c10a0fcbf0eadbeec2ffdcbc67a7"
+  },
+  "piece/companion/bP.svg": {
+   "source": "public/piece/companion/bP.svg",
+   "sha256": "ecf7fcb4b70bf305b17a65beeab9525d6a1a62ad3ade7a0dc12e99b8c8db6064"
+  },
+  "piece/riohacha/wK.svg": {
+   "source": "public/piece/riohacha/wK.svg",
+   "sha256": "53c039ca1667c66d721d05e473a021430d6f161c17022dc79d6dc3650dcd2b39"
+  },
+  "piece/riohacha/wQ.svg": {
+   "source": "public/piece/riohacha/wQ.svg",
+   "sha256": "dc3f6530b5ceec816e9b8ac40b52770d750b032dad0a605c68ac6d78b95c9830"
+  },
+  "piece/riohacha/wR.svg": {
+   "source": "public/piece/riohacha/wR.svg",
+   "sha256": "61da61f09898b37c29004d0a10a8aa19f01aec914a4ce9c381d6776621a11f2b"
+  },
+  "piece/riohacha/wB.svg": {
+   "source": "public/piece/riohacha/wB.svg",
+   "sha256": "f117dc60e1a1629d018ad4894910709f6ba8a241a7bcfcb104f4e3452e21d052"
+  },
+  "piece/riohacha/wN.svg": {
+   "source": "public/piece/riohacha/wN.svg",
+   "sha256": "8b1518c36b2a76ed7bf8e13584af5c00539f69785cd8c27dfa669702b3514558"
+  },
+  "piece/riohacha/wP.svg": {
+   "source": "public/piece/riohacha/wP.svg",
+   "sha256": "d6dad734b63ad0dd8e177bd7a0710ad2af6d0bd12b14fb77a22b958492868007"
+  },
+  "piece/riohacha/bK.svg": {
+   "source": "public/piece/riohacha/bK.svg",
+   "sha256": "a9758602efa1c21faf3916ff1482300156cb9f452aca71f2fd633b45bc6d2765"
+  },
+  "piece/riohacha/bQ.svg": {
+   "source": "public/piece/riohacha/bQ.svg",
+   "sha256": "b8c4ec10aff8bab52d770d017c5d0fa895f433cec744aa3c8d556a2ec38f9806"
+  },
+  "piece/riohacha/bR.svg": {
+   "source": "public/piece/riohacha/bR.svg",
+   "sha256": "6172a2e0f65aa9a8649ec34bd0c12e063c0dd2d70bac26462626fc3d137a9e5d"
+  },
+  "piece/riohacha/bB.svg": {
+   "source": "public/piece/riohacha/bB.svg",
+   "sha256": "54b8201d51963b5e687683f95304cdee387f016bbe8151d87d1be97081a1e228"
+  },
+  "piece/riohacha/bN.svg": {
+   "source": "public/piece/riohacha/bN.svg",
+   "sha256": "ceda73a1c370cd82042820b3b436343fd01f5987c6fe4cc6e67da0647e1c6488"
+  },
+  "piece/riohacha/bP.svg": {
+   "source": "public/piece/riohacha/bP.svg",
+   "sha256": "666ac7dd143e31be454e074ecbc7a28bac4513df026850077575b4191ecda990"
+  },
+  "piece/kosal/wK.svg": {
+   "source": "public/piece/kosal/wK.svg",
+   "sha256": "4fdeb39986c5115d7c1f4eab40402ab8014e9464831b6731c342c4a2f9453b54"
+  },
+  "piece/kosal/wQ.svg": {
+   "source": "public/piece/kosal/wQ.svg",
+   "sha256": "908dbacd928203cb26e11e3987f6762ee6aebf1ee4ec4fa687cf2cb32a26d38b"
+  },
+  "piece/kosal/wR.svg": {
+   "source": "public/piece/kosal/wR.svg",
+   "sha256": "7e49c365306df8b03fda984add797703462e923d42b9d4948a86bb9f45a91380"
+  },
+  "piece/kosal/wB.svg": {
+   "source": "public/piece/kosal/wB.svg",
+   "sha256": "6f30ebc67d48359ef8fb62a827375619fc901322dcb21eac6e540d18bc6847e2"
+  },
+  "piece/kosal/wN.svg": {
+   "source": "public/piece/kosal/wN.svg",
+   "sha256": "9513ed01c10bd97393d40afe70b57e054eee2ba37fd3b18069f64479c19abf94"
+  },
+  "piece/kosal/wP.svg": {
+   "source": "public/piece/kosal/wP.svg",
+   "sha256": "652e0e101e1f8440344db868cdf0d0500042388ba88df5cb8467792a5a50cf1f"
+  },
+  "piece/kosal/bK.svg": {
+   "source": "public/piece/kosal/bK.svg",
+   "sha256": "fec4e33d9b831bea6ac97f705026c883fe6347326526f076feee5bf4a83cad62"
+  },
+  "piece/kosal/bQ.svg": {
+   "source": "public/piece/kosal/bQ.svg",
+   "sha256": "ebec36cfece429e41c1ad6557f96d23d55d6d6d556bafa4354c70a8aed686d61"
+  },
+  "piece/kosal/bR.svg": {
+   "source": "public/piece/kosal/bR.svg",
+   "sha256": "b0bfd5e547657fb31b1bbd61f0ff4123a43380334160bf96d5c9aa1acfacbc18"
+  },
+  "piece/kosal/bB.svg": {
+   "source": "public/piece/kosal/bB.svg",
+   "sha256": "3b3f0e4a2e2f005005dffa6d6c64fedf13aa503d2707ff7a9aedd6d933e3a759"
+  },
+  "piece/kosal/bN.svg": {
+   "source": "public/piece/kosal/bN.svg",
+   "sha256": "c35f79336cbaec9a0c5b31731a929c74e5861c130c39a351fe3e19988883e4b6"
+  },
+  "piece/kosal/bP.svg": {
+   "source": "public/piece/kosal/bP.svg",
+   "sha256": "51afd6a125b8b7981f3cb36501cf0c7defd615c6cf769e25039e231ad0b020a7"
+  },
+  "piece/leipzig/wK.svg": {
+   "source": "public/piece/leipzig/wK.svg",
+   "sha256": "97fabe0b256933778007e13c914023084d279e00a7a3f24eac70bec1f753c1a6"
+  },
+  "piece/leipzig/wQ.svg": {
+   "source": "public/piece/leipzig/wQ.svg",
+   "sha256": "35bf01d72019af9f723411e7291d6e7bee8567ea4c724e27cf22f3aadb3bac85"
+  },
+  "piece/leipzig/wR.svg": {
+   "source": "public/piece/leipzig/wR.svg",
+   "sha256": "530b3f54684e749a2a149ce5e3d23880e2e6d6ddf132f2cec181605cbc92c3e6"
+  },
+  "piece/leipzig/wB.svg": {
+   "source": "public/piece/leipzig/wB.svg",
+   "sha256": "7250042c1378bffe7f87ad779039a38a444c0d342b8b6abe5658ffbe2ad53ecd"
+  },
+  "piece/leipzig/wN.svg": {
+   "source": "public/piece/leipzig/wN.svg",
+   "sha256": "670689035cea3100ba4c4c921b5b776c50e339f19a1b964456a110c9608a5e47"
+  },
+  "piece/leipzig/wP.svg": {
+   "source": "public/piece/leipzig/wP.svg",
+   "sha256": "cf1454eb5a74f434230d39bab3b11db503e38efdc8aa09baf5ff35ee3236be49"
+  },
+  "piece/leipzig/bK.svg": {
+   "source": "public/piece/leipzig/bK.svg",
+   "sha256": "7cf3e853133a74660a97a126a9d8a1b75e9d5220faf07fb3e813d48f30abc793"
+  },
+  "piece/leipzig/bQ.svg": {
+   "source": "public/piece/leipzig/bQ.svg",
+   "sha256": "9fe79f3db8e000134e8bee003ff3c07fd764305c4ec2a1178dfafecca04b2b51"
+  },
+  "piece/leipzig/bR.svg": {
+   "source": "public/piece/leipzig/bR.svg",
+   "sha256": "d999dcac6f991f1c4f101503f4db02febde8856c8af4e4ea51f5a82521e02d9f"
+  },
+  "piece/leipzig/bB.svg": {
+   "source": "public/piece/leipzig/bB.svg",
+   "sha256": "4790e2351ca414130fd41553d249c8e8f42b171099fb470f821481c7d744d61c"
+  },
+  "piece/leipzig/bN.svg": {
+   "source": "public/piece/leipzig/bN.svg",
+   "sha256": "7cf3da9f6162627c9cf29f48fb29d4a6c7d844368e25adae489530059f5c7f9c"
+  },
+  "piece/leipzig/bP.svg": {
+   "source": "public/piece/leipzig/bP.svg",
+   "sha256": "a2d3012ded2b03a42bc9943001fa6482f30f1f8099ff652e9eccb45d97990941"
+  },
+  "piece/california/wK.svg": {
+   "source": "public/piece/california/wK.svg",
+   "sha256": "5c9a0ea33583d43a8c7df0e917d8e40514d35599b2d08edcaff27261ae370ba1"
+  },
+  "piece/california/wQ.svg": {
+   "source": "public/piece/california/wQ.svg",
+   "sha256": "380034d5a1d9a471fdd2d3e73bba79536d58d1f11e90fba32fdd004758784c63"
+  },
+  "piece/california/wR.svg": {
+   "source": "public/piece/california/wR.svg",
+   "sha256": "9c33fdd75bed17b77ae761bfd54c0dad2906846c75e260a542dd1cd10354420e"
+  },
+  "piece/california/wB.svg": {
+   "source": "public/piece/california/wB.svg",
+   "sha256": "12103daf0e7c16bece2433d81f31b2125e3b0b279bca14fb16fd0626c82afbba"
+  },
+  "piece/california/wN.svg": {
+   "source": "public/piece/california/wN.svg",
+   "sha256": "929791dd79bdcd7d5444379c1162bfc60ceb4b546264124e5dc0db0fcb1b96f3"
+  },
+  "piece/california/wP.svg": {
+   "source": "public/piece/california/wP.svg",
+   "sha256": "07a3d377925f79222d31f7b84c65aa3b83abef220f41f1db9565ce8ab813000f"
+  },
+  "piece/california/bK.svg": {
+   "source": "public/piece/california/bK.svg",
+   "sha256": "d35e47e0a3af295a7504fcc2dabe1d0c6bf5b7c8f94cced8dea6425a2520a872"
+  },
+  "piece/california/bQ.svg": {
+   "source": "public/piece/california/bQ.svg",
+   "sha256": "e819736f21048023f15fa0ee46c4c306e44ce7c30fccd72a8e31dbb4d5696493"
+  },
+  "piece/california/bR.svg": {
+   "source": "public/piece/california/bR.svg",
+   "sha256": "2c4f6916f3075df52d6bb93bf8c50bda8ded4938dea9381ac6dd7afeb9328e80"
+  },
+  "piece/california/bB.svg": {
+   "source": "public/piece/california/bB.svg",
+   "sha256": "3cd2b7ef18797fcf6b048db867a47065109d25e8763245658254213ebd65c624"
+  },
+  "piece/california/bN.svg": {
+   "source": "public/piece/california/bN.svg",
+   "sha256": "fcb30057080f9806f34203a4c2c57ab07ed51e4fb4a56c0f38e642ff57893d49"
+  },
+  "piece/california/bP.svg": {
+   "source": "public/piece/california/bP.svg",
+   "sha256": "19c14d53a6917c0de76b2344fd2a6b304ee3d910e7e7629b706d1a2e621426d5"
+  },
+  "piece/caliente/wK.svg": {
+   "source": "public/piece/caliente/wK.svg",
+   "sha256": "f0f8c08947857c9098d6c2b13a58fa2f496247b182bc051ff47280eb6840d76e"
+  },
+  "piece/caliente/wQ.svg": {
+   "source": "public/piece/caliente/wQ.svg",
+   "sha256": "4c47a38d212d47a02d03a7fb0b11cebf645781a94864271f5149b2a816a0d514"
+  },
+  "piece/caliente/wR.svg": {
+   "source": "public/piece/caliente/wR.svg",
+   "sha256": "1bcca0e5bb3ce482f15dda0e230b52e07099df2601a81f0a6c71e55dff60521c"
+  },
+  "piece/caliente/wB.svg": {
+   "source": "public/piece/caliente/wB.svg",
+   "sha256": "c8c80c55095f648c1f726ef0f68188b2f7fdc70eed9ac0755c23d1c5db903461"
+  },
+  "piece/caliente/wN.svg": {
+   "source": "public/piece/caliente/wN.svg",
+   "sha256": "59e99afec35d378aa75f37e1963a44f9d840ea65c207c600764cb59392a5e9d5"
+  },
+  "piece/caliente/wP.svg": {
+   "source": "public/piece/caliente/wP.svg",
+   "sha256": "d287c426d9c94cb3ea09b25cdb25cf1d6443e61ddfed8f432f37a3d6aa369d22"
+  },
+  "piece/caliente/bK.svg": {
+   "source": "public/piece/caliente/bK.svg",
+   "sha256": "3b77603106a0b95cccc41a5c3763a5d713b72f52a5acffb16f8e37571e29c28b"
+  },
+  "piece/caliente/bQ.svg": {
+   "source": "public/piece/caliente/bQ.svg",
+   "sha256": "49b164a3f35ac4d2f482706622251d5aacb102efc874dd10bb7c14183243d654"
+  },
+  "piece/caliente/bR.svg": {
+   "source": "public/piece/caliente/bR.svg",
+   "sha256": "2132c5e5f4c61f654f376dc7457c137dc2db89a4ad4c2b11620ec112ba11b212"
+  },
+  "piece/caliente/bB.svg": {
+   "source": "public/piece/caliente/bB.svg",
+   "sha256": "9a19a33f3008ecfa43aebee638a94595758514f8048bdca63ca43fa02d7f16be"
+  },
+  "piece/caliente/bN.svg": {
+   "source": "public/piece/caliente/bN.svg",
+   "sha256": "e49af1de376b3d7d33931b331d34b21b974ba79ab2caad0a50c3890931752533"
+  },
+  "piece/caliente/bP.svg": {
+   "source": "public/piece/caliente/bP.svg",
+   "sha256": "761253a0341338409f34c78f69c22af43d8a60e263854b35977afcfd54de8567"
+  },
+  "piece/maestro/wK.svg": {
+   "source": "public/piece/maestro/wK.svg",
+   "sha256": "5384127878955bf57b044b35226b5e04fc53a16aad516885f6bcf97b399a1412"
+  },
+  "piece/maestro/wQ.svg": {
+   "source": "public/piece/maestro/wQ.svg",
+   "sha256": "ecbf38107c58b7f3ced0b73ece8e9c84f670de802f8be7482bddb26bef47e0b7"
+  },
+  "piece/maestro/wR.svg": {
+   "source": "public/piece/maestro/wR.svg",
+   "sha256": "e69e522d9149ee641e01525df2324d5926e35c3d6af061074fbe072c7acbe33e"
+  },
+  "piece/maestro/wB.svg": {
+   "source": "public/piece/maestro/wB.svg",
+   "sha256": "aec50c8c029258517e849e364449adec02de345042d5bc1c688e7647a81ba992"
+  },
+  "piece/maestro/wN.svg": {
+   "source": "public/piece/maestro/wN.svg",
+   "sha256": "5b19e1c551160d108205eea411cb8a3ed5ffb5d9c71f2985cdd3453eb85f834f"
+  },
+  "piece/maestro/wP.svg": {
+   "source": "public/piece/maestro/wP.svg",
+   "sha256": "fa3bbdacaa27e562fdc98a706d3f4f8f1f4434a222479d02060ead50cddc0ce9"
+  },
+  "piece/maestro/bK.svg": {
+   "source": "public/piece/maestro/bK.svg",
+   "sha256": "808d8559fd470006c7b954ac084e58ceb93e02c087e2cef5f0d2ba86bc802a6f"
+  },
+  "piece/maestro/bQ.svg": {
+   "source": "public/piece/maestro/bQ.svg",
+   "sha256": "5a78a11b0c7a35341737486b222dd246c682b1081f4affe86604409b870f1be5"
+  },
+  "piece/maestro/bR.svg": {
+   "source": "public/piece/maestro/bR.svg",
+   "sha256": "2506e5bbfb1496cb8a48c43dff295b2757da5af4dcaaafdc15b28cb98b46b5c5"
+  },
+  "piece/maestro/bB.svg": {
+   "source": "public/piece/maestro/bB.svg",
+   "sha256": "2a60656f604a20f256e99e5fc4f94fb808a1fbb9d09d2b468f1f3feae6296d21"
+  },
+  "piece/maestro/bN.svg": {
+   "source": "public/piece/maestro/bN.svg",
+   "sha256": "5a9e195c4f5d4162d0ee97f591eb0550fc8f973984e65ff3053f95a93235cd84"
+  },
+  "piece/maestro/bP.svg": {
+   "source": "public/piece/maestro/bP.svg",
+   "sha256": "52e1357692dfc8b4c103eaacee6263bbce9aab33b56510329193b39d975db307"
+  },
+  "piece/fresca/wK.svg": {
+   "source": "public/piece/fresca/wK.svg",
+   "sha256": "e989dedea485c5eb03b3ea0fbdf5ec2c73e01222e07d658b3dcaada78c88a71f"
+  },
+  "piece/fresca/wQ.svg": {
+   "source": "public/piece/fresca/wQ.svg",
+   "sha256": "91b30b8022a17ba5e264f3e4717b312cb526e3684ee73a3457dfc3a7e985ae3c"
+  },
+  "piece/fresca/wR.svg": {
+   "source": "public/piece/fresca/wR.svg",
+   "sha256": "90b70cfe9f42420e967ff5b90941d35e59efcc53c0eedf1904a93ff67313f693"
+  },
+  "piece/fresca/wB.svg": {
+   "source": "public/piece/fresca/wB.svg",
+   "sha256": "ae664ae019c13985a4f7d7e6f3297a9d43bf2dc1be165fe01c1eb67812b3e3a0"
+  },
+  "piece/fresca/wN.svg": {
+   "source": "public/piece/fresca/wN.svg",
+   "sha256": "8e155c6026d33adeca1f03400646dc651b0be1d6b0deede8147c8c26814a3f73"
+  },
+  "piece/fresca/wP.svg": {
+   "source": "public/piece/fresca/wP.svg",
+   "sha256": "02980b1869886aaae316ae4f2cd196087670670a6347ce4fdb1c8c0c733e887f"
+  },
+  "piece/fresca/bK.svg": {
+   "source": "public/piece/fresca/bK.svg",
+   "sha256": "e03278170d129d7e6bba12d4fe470b99618e041314e7287ac0c9d286196b7cf8"
+  },
+  "piece/fresca/bQ.svg": {
+   "source": "public/piece/fresca/bQ.svg",
+   "sha256": "a3953f07ba3cfc282d689ac242f2c4cfe4bb3799e59dce66978d025c2cf2ced7"
+  },
+  "piece/fresca/bR.svg": {
+   "source": "public/piece/fresca/bR.svg",
+   "sha256": "f35b25de24475d2172c963edcfad366718adbd9a10066c2986d4f638968193d9"
+  },
+  "piece/fresca/bB.svg": {
+   "source": "public/piece/fresca/bB.svg",
+   "sha256": "0655e019fb8429b6d8d921096c030d30073bdc86845789461c77df72ae81f65e"
+  },
+  "piece/fresca/bN.svg": {
+   "source": "public/piece/fresca/bN.svg",
+   "sha256": "cab2cc127538a67403b2cbd524c48bb3d9faabcaaf0c8f0e9c7d8aacf225f552"
+  },
+  "piece/fresca/bP.svg": {
+   "source": "public/piece/fresca/bP.svg",
+   "sha256": "7e52b75db30047dcd3dee2f003022a5862afc0fed4608687ed3095b6e8330999"
+  },
+  "piece/cardinal/wK.svg": {
+   "source": "public/piece/cardinal/wK.svg",
+   "sha256": "f19a5e7c298450306e3a94bfaa38ccc25750d91066beba156b5bd3d80c47cf65"
+  },
+  "piece/cardinal/wQ.svg": {
+   "source": "public/piece/cardinal/wQ.svg",
+   "sha256": "652b55db002f5d882efa355d29ce971a2234c55253cdccc6481f47786830cb96"
+  },
+  "piece/cardinal/wR.svg": {
+   "source": "public/piece/cardinal/wR.svg",
+   "sha256": "b087d9b362ee4dee9b6588e6b4652c9970ce7b9611dfd86f5ff7fcc8830eeb59"
+  },
+  "piece/cardinal/wB.svg": {
+   "source": "public/piece/cardinal/wB.svg",
+   "sha256": "855f8596c433c66a3def875a6f502793938531b5b1aa69fb8dc2e893753b90f0"
+  },
+  "piece/cardinal/wN.svg": {
+   "source": "public/piece/cardinal/wN.svg",
+   "sha256": "92b1ae9f1fce416af56eb1579d5d5564874d3c79ed4079078713e4658d8cbf59"
+  },
+  "piece/cardinal/wP.svg": {
+   "source": "public/piece/cardinal/wP.svg",
+   "sha256": "6dad6520b36909abfa1d16e054d7592fa0898478e88dd1f5d7a6b26a3a392606"
+  },
+  "piece/cardinal/bK.svg": {
+   "source": "public/piece/cardinal/bK.svg",
+   "sha256": "67e388932b6594578f0b7a19ed280c149e378afa3c14cea81cd96f04513e15b9"
+  },
+  "piece/cardinal/bQ.svg": {
+   "source": "public/piece/cardinal/bQ.svg",
+   "sha256": "98a54d5892498160b5bdb2d31e31bb2fd317bda4dddd576dd76947188c5e7d20"
+  },
+  "piece/cardinal/bR.svg": {
+   "source": "public/piece/cardinal/bR.svg",
+   "sha256": "97cef7ee7953f5ed5e69263d4e18f721a98de54623e5885967652716b7a4a538"
+  },
+  "piece/cardinal/bB.svg": {
+   "source": "public/piece/cardinal/bB.svg",
+   "sha256": "98bdf57bdbdd10d78c82cb4fc7fc1a7c0999a326eb5ed087ca7dd9d941a8a5e0"
+  },
+  "piece/cardinal/bN.svg": {
+   "source": "public/piece/cardinal/bN.svg",
+   "sha256": "5fdf1a874100667bd2ed109c3a2abfcb7040bc07fd511fec30c2cbb9187221b1"
+  },
+  "piece/cardinal/bP.svg": {
+   "source": "public/piece/cardinal/bP.svg",
+   "sha256": "4ec8672c3ea01121120aeb02231043c05dbbaea93087eef93990955318d19b4e"
+  },
+  "piece/gioco/wK.svg": {
+   "source": "public/piece/gioco/wK.svg",
+   "sha256": "c0b92d47d2e2cac17ec5cf7709e8c551cb9e8dd62753a8a9bbc944ad9cb2507e"
+  },
+  "piece/gioco/wQ.svg": {
+   "source": "public/piece/gioco/wQ.svg",
+   "sha256": "f0989e1dd243bf1c311015728fc722df5533a3201e6651cd22a5c1033d61e86b"
+  },
+  "piece/gioco/wR.svg": {
+   "source": "public/piece/gioco/wR.svg",
+   "sha256": "bc4ef4f00d9d2925f4abfa8216bc70ee92be09a73f43924e9c365fbfebf5fbf1"
+  },
+  "piece/gioco/wB.svg": {
+   "source": "public/piece/gioco/wB.svg",
+   "sha256": "cd656684bda2aedaf8438d0ccf9818526a8dc65592e8840c35d37945858a9775"
+  },
+  "piece/gioco/wN.svg": {
+   "source": "public/piece/gioco/wN.svg",
+   "sha256": "f6415fcbeb868b89f588a18dc9b31a11df46d379e1ab72fa3195165f6fb1bdba"
+  },
+  "piece/gioco/wP.svg": {
+   "source": "public/piece/gioco/wP.svg",
+   "sha256": "09b95d210a6fee6ac51182cf76fa6e035baa1187be0654644b9443d84c474b5c"
+  },
+  "piece/gioco/bK.svg": {
+   "source": "public/piece/gioco/bK.svg",
+   "sha256": "3eeb598a64e71885ca5a38f393289b5f8390407df575e487063b3976c0c21f85"
+  },
+  "piece/gioco/bQ.svg": {
+   "source": "public/piece/gioco/bQ.svg",
+   "sha256": "7d2699aeb6e4b794f2c884ace60a16c21f81a3ba2963973e54ce4719b9eebd6b"
+  },
+  "piece/gioco/bR.svg": {
+   "source": "public/piece/gioco/bR.svg",
+   "sha256": "5e6ee23b08dfe747e276f7067255b808fd6a09ea6e407c75c505f157de20c858"
+  },
+  "piece/gioco/bB.svg": {
+   "source": "public/piece/gioco/bB.svg",
+   "sha256": "828fc7a736ff41c24f9dbd96b0a57e7df3bc3468c30ac251b2045e2f87360462"
+  },
+  "piece/gioco/bN.svg": {
+   "source": "public/piece/gioco/bN.svg",
+   "sha256": "bdca880dab3845cde7275b57896f2d15847c3969630c03b3f8bc638d36c636e5"
+  },
+  "piece/gioco/bP.svg": {
+   "source": "public/piece/gioco/bP.svg",
+   "sha256": "d7ce285a7b3b8bc198c69c31ee3bc9164288727d4e4abbde4b2a319218167921"
+  },
+  "piece/tatiana/wK.svg": {
+   "source": "public/piece/tatiana/wK.svg",
+   "sha256": "3bee97b92c8957b82ad0688085b88f59932974a51d6e90be8aef98d267a0035b"
+  },
+  "piece/tatiana/wQ.svg": {
+   "source": "public/piece/tatiana/wQ.svg",
+   "sha256": "0dc88b7b89fef293640b1546a8d9b4dc718bfcb711150f04c0c4cd48a33b8d28"
+  },
+  "piece/tatiana/wR.svg": {
+   "source": "public/piece/tatiana/wR.svg",
+   "sha256": "83b48b5aed871aa067a7ecb778988bc8662959ffad20b8dae8e28c537645cf17"
+  },
+  "piece/tatiana/wB.svg": {
+   "source": "public/piece/tatiana/wB.svg",
+   "sha256": "2c1b36db15da3fa55f89c51d0e7124921fd1e0a112ece54d43a45e5dcac1ebe7"
+  },
+  "piece/tatiana/wN.svg": {
+   "source": "public/piece/tatiana/wN.svg",
+   "sha256": "f586a880ddad456ed6abf5234d68d3c1b319a77f738cd3c2276bfa32c496a328"
+  },
+  "piece/tatiana/wP.svg": {
+   "source": "public/piece/tatiana/wP.svg",
+   "sha256": "9be8c43d4692e72b76cad7547695ece6709aef2e7a3bb42bc17006426d605618"
+  },
+  "piece/tatiana/bK.svg": {
+   "source": "public/piece/tatiana/bK.svg",
+   "sha256": "564144c9cea9e3a0af50c23c8ae2b8e358367043c5285b9a2e46fd8da6f4b08c"
+  },
+  "piece/tatiana/bQ.svg": {
+   "source": "public/piece/tatiana/bQ.svg",
+   "sha256": "41a16a824146f4bceede27b9838a1e99548087d43922fc9b30000c1eb0b04444"
+  },
+  "piece/tatiana/bR.svg": {
+   "source": "public/piece/tatiana/bR.svg",
+   "sha256": "5c349557bb5eff38d0f09b45ccc2afb1493cfa7e02619827502c87fea2a7942c"
+  },
+  "piece/tatiana/bB.svg": {
+   "source": "public/piece/tatiana/bB.svg",
+   "sha256": "9c7d2744e2ec0ffd9e25ef0bf79e9cfb36ce87cd2fe1e43ab4e32713642a00fc"
+  },
+  "piece/tatiana/bN.svg": {
+   "source": "public/piece/tatiana/bN.svg",
+   "sha256": "5878c5b3f738efcaac5224e1dfa6b3b539590961d932c973eac14e3b720f2764"
+  },
+  "piece/tatiana/bP.svg": {
+   "source": "public/piece/tatiana/bP.svg",
+   "sha256": "7156cfba206eb3ff4ca9936898c344c5ff02ec5de1f2451933fe7a4d27466875"
+  },
+  "piece/staunty/wK.svg": {
+   "source": "public/piece/staunty/wK.svg",
+   "sha256": "e9f53c77d34bbb68ed0286235c004d9075510c86cf1e2b0941bc8cab090b43a2"
+  },
+  "piece/staunty/wQ.svg": {
+   "source": "public/piece/staunty/wQ.svg",
+   "sha256": "4943782551ccbae3ad7aaf438744e1827ed1f1cbb09f6903c199fe73e0dd5196"
+  },
+  "piece/staunty/wR.svg": {
+   "source": "public/piece/staunty/wR.svg",
+   "sha256": "4b79d40ac417ef215cd7ea684a3d5dcf161c945c87367ebea82d453c36195018"
+  },
+  "piece/staunty/wB.svg": {
+   "source": "public/piece/staunty/wB.svg",
+   "sha256": "f717ae1fffa8bd956912292f7258eeeb485691f06830817608f6dbc651c0edf0"
+  },
+  "piece/staunty/wN.svg": {
+   "source": "public/piece/staunty/wN.svg",
+   "sha256": "bd230527f27ea70fe065c026386e3780719c6e8d6f379a53bbe2d2546d6ca2c9"
+  },
+  "piece/staunty/wP.svg": {
+   "source": "public/piece/staunty/wP.svg",
+   "sha256": "e7b7c7146406d90b5a0b44625ec4d7b598029dcd71efb872cac65aba4e844b97"
+  },
+  "piece/staunty/bK.svg": {
+   "source": "public/piece/staunty/bK.svg",
+   "sha256": "434fc7f2c230448510ae576109b68c3618bf5ca039a6b1738edc4efbd3c79daf"
+  },
+  "piece/staunty/bQ.svg": {
+   "source": "public/piece/staunty/bQ.svg",
+   "sha256": "a02079d5f6743e391ea5d45c8c4fc5020bf7b080a777900406ec4a13f07b2b73"
+  },
+  "piece/staunty/bR.svg": {
+   "source": "public/piece/staunty/bR.svg",
+   "sha256": "7c2fd6ff223d9f09f1247c1e8f870676d5812af4050ab062ea1f1af7c282257c"
+  },
+  "piece/staunty/bB.svg": {
+   "source": "public/piece/staunty/bB.svg",
+   "sha256": "c9f88f85f928c64bafde51ada829be5f43457a91b925518406fa6de2ab8dc7db"
+  },
+  "piece/staunty/bN.svg": {
+   "source": "public/piece/staunty/bN.svg",
+   "sha256": "da1f1e76f095ea98dcf1a0b945758a89712d76b154b7074885edba7fdc59e379"
+  },
+  "piece/staunty/bP.svg": {
+   "source": "public/piece/staunty/bP.svg",
+   "sha256": "c069ac86137eba2b9ead6b4130d18222825fd6c3dd0765bab24ddf9e56d5436f"
+  },
+  "piece/cooke/wK.svg": {
+   "source": "public/piece/cooke/wK.svg",
+   "sha256": "647ff1f65f22f3e1b78813e72012943ac55bc0878d0c793b47b99710119debef"
+  },
+  "piece/cooke/wQ.svg": {
+   "source": "public/piece/cooke/wQ.svg",
+   "sha256": "c0a79b2c695e3036898c9350ba0f07ee4bda8b467eef51373a1c7d2ef69b4957"
+  },
+  "piece/cooke/wR.svg": {
+   "source": "public/piece/cooke/wR.svg",
+   "sha256": "9e9e62831ef4ca64987f20ee5c681e65dcfb09d51c8d580d1d8065092b137904"
+  },
+  "piece/cooke/wB.svg": {
+   "source": "public/piece/cooke/wB.svg",
+   "sha256": "1763c9e976faee8554b4e00a0adbf09cb5389ae7c5029d4a0ef2973442ffe1f6"
+  },
+  "piece/cooke/wN.svg": {
+   "source": "public/piece/cooke/wN.svg",
+   "sha256": "c54603e9ec8fe90db32da91c341562d44ed87e72fb037754842ed2333fc07b59"
+  },
+  "piece/cooke/wP.svg": {
+   "source": "public/piece/cooke/wP.svg",
+   "sha256": "ec4d69eab5602abc3483c7465d59d7a0266340d3ccb5381640c016a452180c97"
+  },
+  "piece/cooke/bK.svg": {
+   "source": "public/piece/cooke/bK.svg",
+   "sha256": "6f5f70b34b37e2937e4c369dec196596cfeb1d05825099b797119b1e22949326"
+  },
+  "piece/cooke/bQ.svg": {
+   "source": "public/piece/cooke/bQ.svg",
+   "sha256": "ef4ae7ffdca606a15955bbe67d81a7b1d8a56c9e881223eef1b8b301667f7871"
+  },
+  "piece/cooke/bR.svg": {
+   "source": "public/piece/cooke/bR.svg",
+   "sha256": "a485580c6950da332c2ecb0ddeddf550bef58baefebeaf7e06a1d8722d21f44a"
+  },
+  "piece/cooke/bB.svg": {
+   "source": "public/piece/cooke/bB.svg",
+   "sha256": "b654d9215b3930e91cf10c2c95d752c8585ecd4fb2ab22f94148325f735dea52"
+  },
+  "piece/cooke/bN.svg": {
+   "source": "public/piece/cooke/bN.svg",
+   "sha256": "cd6e85f770b60a77bec59adb52b6f1b1712db67182362ffed0ca66441acd2160"
+  },
+  "piece/cooke/bP.svg": {
+   "source": "public/piece/cooke/bP.svg",
+   "sha256": "a21e9d7c46cf5e8c5ed1b75b96841b2bade949a7cfda562b654ccf20cf18877c"
+  },
+  "piece/monarchy/wK.webp": {
+   "source": "public/piece/monarchy/wK.webp",
+   "sha256": "9ebd11a9fe9b9e43c0a96b561c915e72bc7dc7fabaee4ea540b9215be6e2832f"
+  },
+  "piece/monarchy/wQ.webp": {
+   "source": "public/piece/monarchy/wQ.webp",
+   "sha256": "6f38b70d5fa46399b01c11e5a942f747fd96a564ba2173db3d6526f95f311541"
+  },
+  "piece/monarchy/wR.webp": {
+   "source": "public/piece/monarchy/wR.webp",
+   "sha256": "70dd8338e3d3307a20384c5211c8c1c03455e513c5a2be90f59513e5b1f261b0"
+  },
+  "piece/monarchy/wB.webp": {
+   "source": "public/piece/monarchy/wB.webp",
+   "sha256": "86dbc4d5d9280c945ee1bf80af15fd54a97482593d81a48f823d68d1d058f2bd"
+  },
+  "piece/monarchy/wN.webp": {
+   "source": "public/piece/monarchy/wN.webp",
+   "sha256": "c43b008717c4a688753412fac5279750e87dc2e6396866b9580521fe4f18a0e6"
+  },
+  "piece/monarchy/wP.webp": {
+   "source": "public/piece/monarchy/wP.webp",
+   "sha256": "422f9942248e04cc2b8c96e32cd78faf9600d194fb99b18bf288d7ea56a28295"
+  },
+  "piece/monarchy/bK.webp": {
+   "source": "public/piece/monarchy/bK.webp",
+   "sha256": "62be1b0a9bd994eb91b85881cb40bad21153e4fc00f93c96d4e887de561d8c1c"
+  },
+  "piece/monarchy/bQ.webp": {
+   "source": "public/piece/monarchy/bQ.webp",
+   "sha256": "c2a386da57dac3070b3a92c5e0e3d40c7a25665f637209f1439b4b25ea7c9ea6"
+  },
+  "piece/monarchy/bR.webp": {
+   "source": "public/piece/monarchy/bR.webp",
+   "sha256": "1450aa3a7cc0ef01d5f092ad7e08c7f32bfd210e2af5fc802ddf9964c8f8ce3c"
+  },
+  "piece/monarchy/bB.webp": {
+   "source": "public/piece/monarchy/bB.webp",
+   "sha256": "7e1f890940d6b6b5c985827447fedbe55adedc42f812ccf328d60ea754e76806"
+  },
+  "piece/monarchy/bN.webp": {
+   "source": "public/piece/monarchy/bN.webp",
+   "sha256": "663b1f5afb674dab69de1d89c8d4d9bf96f66686c2202d6d5f022c4f25645caf"
+  },
+  "piece/monarchy/bP.webp": {
+   "source": "public/piece/monarchy/bP.webp",
+   "sha256": "72d29e74268fb871cb67e07f8d259b28f7a83ad13d0eadd601312dcce4eaa180"
+  },
+  "piece/minimal-warmth/wK.svg": {
+   "source": "public/piece/minimal-warmth/wK.svg",
+   "sha256": "869e928217570aa45d60a98fe358fb3e739f60cd41ab312c466ae2de1a1c4df5"
+  },
+  "piece/minimal-warmth/wQ.svg": {
+   "source": "public/piece/minimal-warmth/wQ.svg",
+   "sha256": "ee5f5dc7049fb42d32e6094db82b62efb56ec076c82a4153bc9be3130465024e"
+  },
+  "piece/minimal-warmth/wR.svg": {
+   "source": "public/piece/minimal-warmth/wR.svg",
+   "sha256": "a97e7becfa1159ef52d8e04e2658d1632201482734c4ee2c2f9c7d9681f91959"
+  },
+  "piece/minimal-warmth/wB.svg": {
+   "source": "public/piece/minimal-warmth/wB.svg",
+   "sha256": "07bcf57e5a0e6a7c7b251882a94393b528001b130d2c87928bc19c53d26d143e"
+  },
+  "piece/minimal-warmth/wN.svg": {
+   "source": "public/piece/minimal-warmth/wN.svg",
+   "sha256": "65ca3a029f7d50aaeff512245cefb22f1a9e8c8e40de1132ab46baf2b3e3dea7"
+  },
+  "piece/minimal-warmth/wP.svg": {
+   "source": "public/piece/minimal-warmth/wP.svg",
+   "sha256": "7ae15d123ceb89ea62eee9cf6c39eeb2bfa060685720703bce76d5841164e003"
+  },
+  "piece/minimal-warmth/bK.svg": {
+   "source": "public/piece/minimal-warmth/bK.svg",
+   "sha256": "e06ccd4d94245c55e444711f6c28fd1d2bcf1fe6287d1842530d0c2aaed80381"
+  },
+  "piece/minimal-warmth/bQ.svg": {
+   "source": "public/piece/minimal-warmth/bQ.svg",
+   "sha256": "cf3c67ecfde17a65eed2af81a404b30cb52fba68ad954fccdc1611e20962e283"
+  },
+  "piece/minimal-warmth/bR.svg": {
+   "source": "public/piece/minimal-warmth/bR.svg",
+   "sha256": "6431bc60a6f3a239339f178166d96304933d265096d6d0119e440d85805a2173"
+  },
+  "piece/minimal-warmth/bB.svg": {
+   "source": "public/piece/minimal-warmth/bB.svg",
+   "sha256": "9563f1f45b4258f58c058a346a478cbfab2d3af3d0a660f309812c0dc1515ea2"
+  },
+  "piece/minimal-warmth/bN.svg": {
+   "source": "public/piece/minimal-warmth/bN.svg",
+   "sha256": "891bf0b048e41f0f13fd0411cf1255bd4bda6b0f257f6d89ea77c578b166bf1a"
+  },
+  "piece/minimal-warmth/bP.svg": {
+   "source": "public/piece/minimal-warmth/bP.svg",
+   "sha256": "e187c5738a31386f5487cda996831d82e69fd9ee8062d4739dae4c349048bff1"
+  },
+  "piece/governor/wK.svg": {
+   "source": "public/piece/governor/wK.svg",
+   "sha256": "93831ba2eb0a7fb85177168f508f0528a2127c46aa46492b6a838487caba9bb0"
+  },
+  "piece/governor/wQ.svg": {
+   "source": "public/piece/governor/wQ.svg",
+   "sha256": "96985f060dc76a84f8ebe865076f8d0b7eb15e1afaaa67e7c35f8f069d18216b"
+  },
+  "piece/governor/wR.svg": {
+   "source": "public/piece/governor/wR.svg",
+   "sha256": "89962fd739018685a0c7b4acbd8079d25f92688c4c5fe638e9f253a741533c69"
+  },
+  "piece/governor/wB.svg": {
+   "source": "public/piece/governor/wB.svg",
+   "sha256": "e2fc3fc3d053b51dad49fb07a7a769866fd0b00ac8db03102340d9355c18c631"
+  },
+  "piece/governor/wN.svg": {
+   "source": "public/piece/governor/wN.svg",
+   "sha256": "a6bcafa28083e7262f258da298c63a7f6521ad77566c002fd76b6d776e5ef5c9"
+  },
+  "piece/governor/wP.svg": {
+   "source": "public/piece/governor/wP.svg",
+   "sha256": "8a97540d6239e9e15907c49139af5a09423f35e8a07532fae4edf295a80040db"
+  },
+  "piece/governor/bK.svg": {
+   "source": "public/piece/governor/bK.svg",
+   "sha256": "bca25291dd3b2a16e10ea4960783145482fc496cfe67d96244df0bbbfcd13e63"
+  },
+  "piece/governor/bQ.svg": {
+   "source": "public/piece/governor/bQ.svg",
+   "sha256": "1cb5accddac11588648e0d58a747fd839ecd6b976eb767ae383869c45b9cb48b"
+  },
+  "piece/governor/bR.svg": {
+   "source": "public/piece/governor/bR.svg",
+   "sha256": "05b2bca59a4d81e881efcac8190bf384dadd50a3767b761596ee18aa3c6f2031"
+  },
+  "piece/governor/bB.svg": {
+   "source": "public/piece/governor/bB.svg",
+   "sha256": "5f5dfd87e0d90691e54d89a222e626d654a6fb2f98b83b8ba59e6e8704fdf700"
+  },
+  "piece/governor/bN.svg": {
+   "source": "public/piece/governor/bN.svg",
+   "sha256": "4b2d154e63428ce5e73e797082d8b0b7d0b44b92428d56c6bb2d32216664255f"
+  },
+  "piece/governor/bP.svg": {
+   "source": "public/piece/governor/bP.svg",
+   "sha256": "244832832c4018b3e4d6e6dd8b669b35ddaf72f8f10ad07f721f844643814006"
+  },
+  "piece/dubrovny/wK.svg": {
+   "source": "public/piece/dubrovny/wK.svg",
+   "sha256": "a96113e5d8f6c5abb63d6e402f3cb43525d3b4a54acb06a2124d13e54b8a08d1"
+  },
+  "piece/dubrovny/wQ.svg": {
+   "source": "public/piece/dubrovny/wQ.svg",
+   "sha256": "885fe965c3bff57bc6dacef9e39c41e01dfddbf50439cb7d503871482f37cf4f"
+  },
+  "piece/dubrovny/wR.svg": {
+   "source": "public/piece/dubrovny/wR.svg",
+   "sha256": "b55dc54630cd0cff8c1cc29147d880001cc97b06f6cb8577665f8469e5b9f0f7"
+  },
+  "piece/dubrovny/wB.svg": {
+   "source": "public/piece/dubrovny/wB.svg",
+   "sha256": "623f55cc116fd8d874902789e189c6bf44cdaf92576dc8bf633191407cfe40a5"
+  },
+  "piece/dubrovny/wN.svg": {
+   "source": "public/piece/dubrovny/wN.svg",
+   "sha256": "dc9b9ed6bc0e7988364947598f48c4c7ccff8e6ca447c160bf87d2071c7b9536"
+  },
+  "piece/dubrovny/wP.svg": {
+   "source": "public/piece/dubrovny/wP.svg",
+   "sha256": "0e3a0ff4bdb63dd66a23a14ba6d3f9266a6ba4156ecba491e2562899dd85f343"
+  },
+  "piece/dubrovny/bK.svg": {
+   "source": "public/piece/dubrovny/bK.svg",
+   "sha256": "685e69b55c0e1fe8d0293a6566a0c94e4bf2e983e35ec9fc629cd52aa6850c90"
+  },
+  "piece/dubrovny/bQ.svg": {
+   "source": "public/piece/dubrovny/bQ.svg",
+   "sha256": "40e5608eba885c6fce03cfbfdca8ba8bd50f7439c8cd734c12eb3455645c77ec"
+  },
+  "piece/dubrovny/bR.svg": {
+   "source": "public/piece/dubrovny/bR.svg",
+   "sha256": "d3ac9f1e0002b9d2a3aeb922b87f8541b572642629efaba6161d47aa0724aa99"
+  },
+  "piece/dubrovny/bB.svg": {
+   "source": "public/piece/dubrovny/bB.svg",
+   "sha256": "25bd2d3c8b456b2c55ae92e7d1e6b0f377bb3884a0e79ca52f6e039f2b9e7d4c"
+  },
+  "piece/dubrovny/bN.svg": {
+   "source": "public/piece/dubrovny/bN.svg",
+   "sha256": "9ecc0598d9a3e2c32ff2944434d759c6fde2c70e4226c674bf7511dcea84f4cb"
+  },
+  "piece/dubrovny/bP.svg": {
+   "source": "public/piece/dubrovny/bP.svg",
+   "sha256": "c7f3ce47c5400c20b8d8d362a33068b68501a51d2ec27b2a053636cbc07e1da4"
+  },
+  "piece/shahi-ivory-brown/wK.svg": {
+   "source": "public/piece/shahi-ivory-brown/wK.svg",
+   "sha256": "3a718197706dac04574007eb5e6f3311eea41d541fabbb74f0042185cefda787"
+  },
+  "piece/shahi-ivory-brown/wQ.svg": {
+   "source": "public/piece/shahi-ivory-brown/wQ.svg",
+   "sha256": "30ed2817e58149d6ff36afdedddd6d6f1641e01800026dd8df9f8d6a28db8609"
+  },
+  "piece/shahi-ivory-brown/wR.svg": {
+   "source": "public/piece/shahi-ivory-brown/wR.svg",
+   "sha256": "014337a2f59ca327cd908dc5908f037a7dc24f0e3918068d1e7806a8ddd94bfb"
+  },
+  "piece/shahi-ivory-brown/wB.svg": {
+   "source": "public/piece/shahi-ivory-brown/wB.svg",
+   "sha256": "e834921a53dd3110eed5ab17f53f1a71481757eaa243ee3c4b1889b6387c677b"
+  },
+  "piece/shahi-ivory-brown/wN.svg": {
+   "source": "public/piece/shahi-ivory-brown/wN.svg",
+   "sha256": "e8593329b22e040c0088f44097106e4b6082ea817115554b10e719a54e0cf9e2"
+  },
+  "piece/shahi-ivory-brown/wP.svg": {
+   "source": "public/piece/shahi-ivory-brown/wP.svg",
+   "sha256": "094d2d8894ab18012580a10460a85b4e019bf1f0a395a08da30eef4a916903b2"
+  },
+  "piece/shahi-ivory-brown/bK.svg": {
+   "source": "public/piece/shahi-ivory-brown/bK.svg",
+   "sha256": "ea778830737e740e470d7aeca0c85a6fd3801fe9540cc79abd63d6384af34db0"
+  },
+  "piece/shahi-ivory-brown/bQ.svg": {
+   "source": "public/piece/shahi-ivory-brown/bQ.svg",
+   "sha256": "b27fda451f96c79e5c053c44ee07b803988a6b1fa1c3ae25ece81fa75eed0af1"
+  },
+  "piece/shahi-ivory-brown/bR.svg": {
+   "source": "public/piece/shahi-ivory-brown/bR.svg",
+   "sha256": "159f6eb98a7077d1e010f5988c878f8f673b53a141171a1e57d6cf545b18bfe3"
+  },
+  "piece/shahi-ivory-brown/bB.svg": {
+   "source": "public/piece/shahi-ivory-brown/bB.svg",
+   "sha256": "96a84b3647d03a6ff734a35ebce723056796f4384a5fab4e7acc23753ca7a35f"
+  },
+  "piece/shahi-ivory-brown/bN.svg": {
+   "source": "public/piece/shahi-ivory-brown/bN.svg",
+   "sha256": "5dd364ed4e2bcfb4637d9817daeba16936bd3921f85221d58c5b3ac689e496e6"
+  },
+  "piece/shahi-ivory-brown/bP.svg": {
+   "source": "public/piece/shahi-ivory-brown/bP.svg",
+   "sha256": "1fc8b99441dae30fd792319e25583f8a1170b45763a3527f8fe61ec3203f5c80"
+  },
+  "piece/icpieces/wK.svg": {
+   "source": "public/piece/icpieces/wK.svg",
+   "sha256": "4c66ef172023470096189da1d3109d9df2ff50588befbc6acb780e9ddfcab6cb"
+  },
+  "piece/icpieces/wQ.svg": {
+   "source": "public/piece/icpieces/wQ.svg",
+   "sha256": "e754e7ba3ceed11446abf9920a81876806cb2d4810fa6eb920b306662bfa37dd"
+  },
+  "piece/icpieces/wR.svg": {
+   "source": "public/piece/icpieces/wR.svg",
+   "sha256": "feba8ec1ec32e5f3615a83a3c151d4f4b3e88d8bdc4b49491c380ee5a1af4f3c"
+  },
+  "piece/icpieces/wB.svg": {
+   "source": "public/piece/icpieces/wB.svg",
+   "sha256": "b7a3feda220af9904c53ad48f704d15e484aa5a416cdccc013879a15e5bf69ce"
+  },
+  "piece/icpieces/wN.svg": {
+   "source": "public/piece/icpieces/wN.svg",
+   "sha256": "24841131cda314ce8d129f92eae22850d88d8b32b67532e7dc5bf5c67882d3ab"
+  },
+  "piece/icpieces/wP.svg": {
+   "source": "public/piece/icpieces/wP.svg",
+   "sha256": "a644fb8c2f6a90411028510ccad26f277243976a5d35c213833f7b6d9ab44756"
+  },
+  "piece/icpieces/bK.svg": {
+   "source": "public/piece/icpieces/bK.svg",
+   "sha256": "475c9e8a6be3454ab557d2c48d32a7815335ed31a5bd134a2cb03e0dcfcd7558"
+  },
+  "piece/icpieces/bQ.svg": {
+   "source": "public/piece/icpieces/bQ.svg",
+   "sha256": "fe26a1dce63f843bd8c51c528e2cfebcd802a47bfbfd79c6f2e04ec3ffdc6487"
+  },
+  "piece/icpieces/bR.svg": {
+   "source": "public/piece/icpieces/bR.svg",
+   "sha256": "d869f3354d3155f41e179dc7f4359d1d4fc92b614668d7a3da850ab454159bb8"
+  },
+  "piece/icpieces/bB.svg": {
+   "source": "public/piece/icpieces/bB.svg",
+   "sha256": "923424532f21bddafbd6fe32f3c577fa43e21a6d97dc80daa2da31d1cf7dbe0c"
+  },
+  "piece/icpieces/bN.svg": {
+   "source": "public/piece/icpieces/bN.svg",
+   "sha256": "cf6ff0e0a36bf6e020584419037029cc503be8d9d7fde3b18016c13cf379f69d"
+  },
+  "piece/icpieces/bP.svg": {
+   "source": "public/piece/icpieces/bP.svg",
+   "sha256": "a9fd2b555a40902d76e7dffc1b69d0cb9ca937309b32655c522addce95371f5e"
+  },
+  "piece/chessboart/wK.svg": {
+   "source": "public/piece/chessboart/wK.svg",
+   "sha256": "b52ac402b1acdfdcf5e214e1301500653e7aca5ea8733b1fd0407b0a246f8f33"
+  },
+  "piece/chessboart/wQ.svg": {
+   "source": "public/piece/chessboart/wQ.svg",
+   "sha256": "54a4034d814de3132e4e94e8a10fe1f8eddabd7e423a46d916036e17985c150a"
+  },
+  "piece/chessboart/wR.svg": {
+   "source": "public/piece/chessboart/wR.svg",
+   "sha256": "c390610aa7852b8833e8e6a9f12fef4a30542741a9d8b43dd930d675211acdd6"
+  },
+  "piece/chessboart/wB.svg": {
+   "source": "public/piece/chessboart/wB.svg",
+   "sha256": "f31e6eee40dc770d6fc73a68f9ef69dae2105f8e0f7bada7a6fa400179f60b89"
+  },
+  "piece/chessboart/wN.svg": {
+   "source": "public/piece/chessboart/wN.svg",
+   "sha256": "0975200f1a6dc51053bebd1bd64b8d365f2255dd983af79d6b79187f08349737"
+  },
+  "piece/chessboart/wP.svg": {
+   "source": "public/piece/chessboart/wP.svg",
+   "sha256": "e899589e1c4505f3c6235383b57f1798599515bdde633a96f5fa461c28080718"
+  },
+  "piece/chessboart/bK.svg": {
+   "source": "public/piece/chessboart/bK.svg",
+   "sha256": "3b401ca45b2ee67d00413cc5b9befdcad704f3520fe1a5f72a92189c1f30e93b"
+  },
+  "piece/chessboart/bQ.svg": {
+   "source": "public/piece/chessboart/bQ.svg",
+   "sha256": "67e7af04c38a6ccc4d728c44f971698e38c0f2b6f3ca7439563d2fcc102e49cc"
+  },
+  "piece/chessboart/bR.svg": {
+   "source": "public/piece/chessboart/bR.svg",
+   "sha256": "d49ce1933ef791bd13b2f67ad0b962fbb04ecb79687a73effd583a444e35d5ab"
+  },
+  "piece/chessboart/bB.svg": {
+   "source": "public/piece/chessboart/bB.svg",
+   "sha256": "48ce23d1cbd1c18d08af8fcd4dcdf36ef4a1da40bfb555f4c7ffe1a630e545d4"
+  },
+  "piece/chessboart/bN.svg": {
+   "source": "public/piece/chessboart/bN.svg",
+   "sha256": "f60d60b9c9e32ab81278dc8f42d503dac38b8fbb78dc816b263690d4c4e34bd2"
+  },
+  "piece/chessboart/bP.svg": {
+   "source": "public/piece/chessboart/bP.svg",
+   "sha256": "048915b011fbc8953eeb9e25e8f0750951c440fde213d168a0b921011d6166d7"
+  },
+  "piece/horsey/wK.svg": {
+   "source": "public/piece/horsey/wK.svg",
+   "sha256": "6e68c7641b2469e57e250634c890b02dd99acb7a8408b417c4a4df931befeb2d"
+  },
+  "piece/horsey/wQ.svg": {
+   "source": "public/piece/horsey/wQ.svg",
+   "sha256": "fe15be3aca67350f14fcb9a9abb62930099ec798e7df8a7bcad63a26ed5c816a"
+  },
+  "piece/horsey/wR.svg": {
+   "source": "public/piece/horsey/wR.svg",
+   "sha256": "88429329040982f1cf6aff4511588c2eb3c72ba7ea4b3fe3ad908e4747e0427c"
+  },
+  "piece/horsey/wB.svg": {
+   "source": "public/piece/horsey/wB.svg",
+   "sha256": "ef31b076d89f61c20ab3a83dd9593bcf5d79004750e4359e8312870a130fdcf1"
+  },
+  "piece/horsey/wN.svg": {
+   "source": "public/piece/horsey/wN.svg",
+   "sha256": "3e19888f5b6ce21865280fe44ba9485fd023536e0615af5109c1f42d1aa7881d"
+  },
+  "piece/horsey/wP.svg": {
+   "source": "public/piece/horsey/wP.svg",
+   "sha256": "fe3dfbe1f994585f8e0a480b2b5d670716ca96f98ab50127b6569a06f347adee"
+  },
+  "piece/horsey/bK.svg": {
+   "source": "public/piece/horsey/bK.svg",
+   "sha256": "bced58752a930376d3e681056b7dfbbe128579ede521aaf90caa77ba43134e69"
+  },
+  "piece/horsey/bQ.svg": {
+   "source": "public/piece/horsey/bQ.svg",
+   "sha256": "976a82c1c5483d9f106b7441d0bfb84e97ff937ec7fa25dece72feda9cb444f8"
+  },
+  "piece/horsey/bR.svg": {
+   "source": "public/piece/horsey/bR.svg",
+   "sha256": "c08f196dab22493cd5d939bb7091e63b1137b04494ea91d12cae59e2278a9168"
+  },
+  "piece/horsey/bB.svg": {
+   "source": "public/piece/horsey/bB.svg",
+   "sha256": "f21db9b5df4a1a50c0019766b96f38c1939a03eb21c2e67d787ac732a66f66a4"
+  },
+  "piece/horsey/bN.svg": {
+   "source": "public/piece/horsey/bN.svg",
+   "sha256": "b8cba83b97715521a6bd8818573906c63b38647a8e74d08d9b5b714038c17dd7"
+  },
+  "piece/horsey/bP.svg": {
+   "source": "public/piece/horsey/bP.svg",
+   "sha256": "f2d287b6a0770130ac0349210db1f5260bdb0ef9b189a6ad880d8f80b7ca1a40"
+  },
+  "piece/anarcandy/wK.svg": {
+   "source": "public/piece/anarcandy/wK.svg",
+   "sha256": "b81a69c7f3cbb5841bcd7488c22b3b8dc4d2faf12f5573b9cf814da5463bfa7a"
+  },
+  "piece/anarcandy/wQ.svg": {
+   "source": "public/piece/anarcandy/wQ.svg",
+   "sha256": "1678b57ddb1ce5e1bf19be4ca0958f7792ef4c40b8089a420cff3e3bdde5506d"
+  },
+  "piece/anarcandy/wR.svg": {
+   "source": "public/piece/anarcandy/wR.svg",
+   "sha256": "89f3da55b2a0c4a7aff91029dffd9b5012c518d50a8b7fe662d61717b4d81838"
+  },
+  "piece/anarcandy/wB.svg": {
+   "source": "public/piece/anarcandy/wB.svg",
+   "sha256": "b351a09c4a59a9aa5c42a15c966ae465e7b700e6f5a8fb74d72d3e5a7e220599"
+  },
+  "piece/anarcandy/wN.svg": {
+   "source": "public/piece/anarcandy/wN.svg",
+   "sha256": "c784260aabbb184e644151caada0544a89cd01913379775bd348784a6d30e650"
+  },
+  "piece/anarcandy/wP.svg": {
+   "source": "public/piece/anarcandy/wP.svg",
+   "sha256": "28ed46607d2258bef3715a506c077de0c00b576f184f293a996dcb4f6f133e29"
+  },
+  "piece/anarcandy/bK.svg": {
+   "source": "public/piece/anarcandy/bK.svg",
+   "sha256": "719840b1325cba01a7417d65b82f46f3791248b1de7d577a3d98e8e390526e97"
+  },
+  "piece/anarcandy/bQ.svg": {
+   "source": "public/piece/anarcandy/bQ.svg",
+   "sha256": "f01dff347029326963d9bb20f2dac8ade7853027d7ee509a98a2d87b294b6be4"
+  },
+  "piece/anarcandy/bR.svg": {
+   "source": "public/piece/anarcandy/bR.svg",
+   "sha256": "67f381fa5f24408ebe57c6d84dde60d4067dc836b2bee8cb9ecd663cb7941990"
+  },
+  "piece/anarcandy/bB.svg": {
+   "source": "public/piece/anarcandy/bB.svg",
+   "sha256": "51936a16738da5a61f64d14d4963360e3a62636c3b841bdac7f5a3276dad9599"
+  },
+  "piece/anarcandy/bN.svg": {
+   "source": "public/piece/anarcandy/bN.svg",
+   "sha256": "a84ff951d8588cb69a0dc177787111221846cf8fadc852714b3393367470add0"
+  },
+  "piece/anarcandy/bP.svg": {
+   "source": "public/piece/anarcandy/bP.svg",
+   "sha256": "3d12aabf089f051e2e2787be5b450d36a272c0069a19027fbbe845258d143e2d"
+  },
+  "piece/xkcd/wK.svg": {
+   "source": "public/piece/xkcd/wK.svg",
+   "sha256": "b3634127815d2876a38537925aed93b3bc17d2195f43999a1b869a608ed874f6"
+  },
+  "piece/xkcd/wQ.svg": {
+   "source": "public/piece/xkcd/wQ.svg",
+   "sha256": "0c0cb665b50bd190d202bb879101b58d03f5106a84b546fb14dae8d8a60e8f6c"
+  },
+  "piece/xkcd/wR.svg": {
+   "source": "public/piece/xkcd/wR.svg",
+   "sha256": "8962caa7707c33a432596e91494d8286bfc0028d766c2aebbbe5e9905e1a1d0c"
+  },
+  "piece/xkcd/wB.svg": {
+   "source": "public/piece/xkcd/wB.svg",
+   "sha256": "22d7945228b3acee2b45617b28c80a22eb930a2c5d97e838960e9d1c920404f0"
+  },
+  "piece/xkcd/wN.svg": {
+   "source": "public/piece/xkcd/wN.svg",
+   "sha256": "3c755790a366d476821ecaa00fed8f02d9bbfdf317b71b5c731e3cdf3c9b2f9d"
+  },
+  "piece/xkcd/wP.svg": {
+   "source": "public/piece/xkcd/wP.svg",
+   "sha256": "b4601fa5ab17ab9f1bc21456793147a786b995c36abb31fab495f29eb7a96793"
+  },
+  "piece/xkcd/bK.svg": {
+   "source": "public/piece/xkcd/bK.svg",
+   "sha256": "3794893bbc16e08d794ffe0bd55496fe0db102606c3ac59ff68b502a049dc188"
+  },
+  "piece/xkcd/bQ.svg": {
+   "source": "public/piece/xkcd/bQ.svg",
+   "sha256": "ffc2a65d9d2d8f7740d2afc2c89546731ce0ece7b4b36c954e1f1336971b0cdd"
+  },
+  "piece/xkcd/bR.svg": {
+   "source": "public/piece/xkcd/bR.svg",
+   "sha256": "f944078ea443c646db5f2ff8f25a8cb28009abdf3dc636e7028d92ea3686939c"
+  },
+  "piece/xkcd/bB.svg": {
+   "source": "public/piece/xkcd/bB.svg",
+   "sha256": "a83c8d327e43a6366cd7223da34f61f5dd048bd75ff31c428e68d640f7e02ffd"
+  },
+  "piece/xkcd/bN.svg": {
+   "source": "public/piece/xkcd/bN.svg",
+   "sha256": "7400577cc22ee93fe27cfcdb4cb9cc099e8f73519aab157502880568283ab546"
+  },
+  "piece/xkcd/bP.svg": {
+   "source": "public/piece/xkcd/bP.svg",
+   "sha256": "0cb3c92ae4fe10d144dd719dc3f2de7bf33e244dae0cbbb9e4da932d521c8dee"
+  },
+  "piece/disguised/wK.svg": {
+   "source": "public/piece/disguised/w.svg",
+   "sha256": "c312be957c65a570c613c6dc51ab2d4b66180f76cbd03ca60cff7a39cb35211f"
+  },
+  "piece/disguised/wQ.svg": {
+   "source": "public/piece/disguised/w.svg",
+   "sha256": "c312be957c65a570c613c6dc51ab2d4b66180f76cbd03ca60cff7a39cb35211f"
+  },
+  "piece/disguised/wR.svg": {
+   "source": "public/piece/disguised/w.svg",
+   "sha256": "c312be957c65a570c613c6dc51ab2d4b66180f76cbd03ca60cff7a39cb35211f"
+  },
+  "piece/disguised/wB.svg": {
+   "source": "public/piece/disguised/w.svg",
+   "sha256": "c312be957c65a570c613c6dc51ab2d4b66180f76cbd03ca60cff7a39cb35211f"
+  },
+  "piece/disguised/wN.svg": {
+   "source": "public/piece/disguised/w.svg",
+   "sha256": "c312be957c65a570c613c6dc51ab2d4b66180f76cbd03ca60cff7a39cb35211f"
+  },
+  "piece/disguised/wP.svg": {
+   "source": "public/piece/disguised/w.svg",
+   "sha256": "c312be957c65a570c613c6dc51ab2d4b66180f76cbd03ca60cff7a39cb35211f"
+  },
+  "piece/disguised/bK.svg": {
+   "source": "public/piece/disguised/b.svg",
+   "sha256": "c50c64f55d620a4d505066b7a30d0ef6fb8b0b6358609f2be888413ce16ce982"
+  },
+  "piece/disguised/bQ.svg": {
+   "source": "public/piece/disguised/b.svg",
+   "sha256": "c50c64f55d620a4d505066b7a30d0ef6fb8b0b6358609f2be888413ce16ce982"
+  },
+  "piece/disguised/bR.svg": {
+   "source": "public/piece/disguised/b.svg",
+   "sha256": "c50c64f55d620a4d505066b7a30d0ef6fb8b0b6358609f2be888413ce16ce982"
+  },
+  "piece/disguised/bB.svg": {
+   "source": "public/piece/disguised/b.svg",
+   "sha256": "c50c64f55d620a4d505066b7a30d0ef6fb8b0b6358609f2be888413ce16ce982"
+  },
+  "piece/disguised/bN.svg": {
+   "source": "public/piece/disguised/b.svg",
+   "sha256": "c50c64f55d620a4d505066b7a30d0ef6fb8b0b6358609f2be888413ce16ce982"
+  },
+  "piece/disguised/bP.svg": {
+   "source": "public/piece/disguised/b.svg",
+   "sha256": "c50c64f55d620a4d505066b7a30d0ef6fb8b0b6358609f2be888413ce16ce982"
+  },
+  "sound/standard/Move.mp3": {
+   "source": "public/sound/standard/Move.mp3",
+   "sha256": "3dd52fa3657d876cf40194d2005eddef3364e3b65bc0c508288529ae7bde8485"
+  },
+  "sound/standard/Capture.mp3": {
+   "source": "public/sound/standard/Capture.mp3",
+   "sha256": "60c4c6066989a85089c68d8ea43a084044e2a2fa9b20ab786690b8e1f9e9205b"
+  },
+  "sound/standard/Check.mp3": {
+   "source": "public/sound/Silence.mp3",
+   "sha256": "d2ce7d50df5bfcc7b4be3d49b2809687315b709d5f4d6b001ad7f93e6505a663"
+  },
+  "sound/standard/Checkmate.mp3": {
+   "source": "public/sound/Silence.mp3",
+   "sha256": "d2ce7d50df5bfcc7b4be3d49b2809687315b709d5f4d6b001ad7f93e6505a663"
+  },
+  "sound/standard/LowTime.mp3": {
+   "source": "public/sound/standard/LowTime.mp3",
+   "sha256": "9e9e81ae478f7c8a5e4fae073228df3ae98617604bfb58645c123bfe44395f70"
+  },
+  "sound/standard/GenericNotify.mp3": {
+   "source": "public/sound/standard/GenericNotify.mp3",
+   "sha256": "8d6336f47c2aacd0ac5878b55366959c857e693aeb6113f967ca36e5368b9b73"
+  },
+  "sound/standard/Victory.mp3": {
+   "source": "public/sound/standard/GenericNotify.mp3",
+   "sha256": "8d6336f47c2aacd0ac5878b55366959c857e693aeb6113f967ca36e5368b9b73"
+  },
+  "sound/standard/Defeat.mp3": {
+   "source": "public/sound/standard/GenericNotify.mp3",
+   "sha256": "8d6336f47c2aacd0ac5878b55366959c857e693aeb6113f967ca36e5368b9b73"
+  },
+  "sound/standard/Draw.mp3": {
+   "source": "public/sound/standard/GenericNotify.mp3",
+   "sha256": "8d6336f47c2aacd0ac5878b55366959c857e693aeb6113f967ca36e5368b9b73"
+  },
+  "sound/lisp/Move.mp3": {
+   "source": "public/sound/lisp/Move.mp3",
+   "sha256": "2b161d54b1cbdb683175b09c29cc65a5575c635e9d946e52ae471dcbf69f727d"
+  },
+  "sound/lisp/Capture.mp3": {
+   "source": "public/sound/lisp/Capture.mp3",
+   "sha256": "b933f1a39a97e45e35450d8b757cab34c66ef7f3e1548e289f1bf182bebd7030"
+  },
+  "sound/lisp/Check.mp3": {
+   "source": "public/sound/lisp/Check.mp3",
+   "sha256": "3b85d980931cd531ae5980b1770325da8fd74c2930d30f93a50fc0215d7c4bc3"
+  },
+  "sound/lisp/Checkmate.mp3": {
+   "source": "public/sound/lisp/Check.mp3",
+   "sha256": "3b85d980931cd531ae5980b1770325da8fd74c2930d30f93a50fc0215d7c4bc3"
+  },
+  "sound/lisp/LowTime.mp3": {
+   "source": "public/sound/lisp/LowTime.mp3",
+   "sha256": "738416e611b61a311878f3f930e21a68e04c784b9bf7da6d3ca337156ddc5767"
+  },
+  "sound/lisp/GenericNotify.mp3": {
+   "source": "public/sound/lisp/GenericNotify.mp3",
+   "sha256": "72ce7e39f52fb55f33bcb6048b6707949c55c4bf89189abd5ea58e6df71dcf78"
+  },
+  "sound/lisp/Victory.mp3": {
+   "source": "public/sound/lisp/Victory.mp3",
+   "sha256": "41cfe64e7b0f6c1c151b72a6c24a4a1c3dbee30efa4ad6f0e6fe30031048c15a"
+  },
+  "sound/lisp/Defeat.mp3": {
+   "source": "public/sound/lisp/Defeat.mp3",
+   "sha256": "bc7880f9f23967a6f5d837770dcec1f1f9223511d46a3b2e5ce8d0a9c7fd77e1"
+  },
+  "sound/lisp/Draw.mp3": {
+   "source": "public/sound/lisp/Draw.mp3",
+   "sha256": "247b34d773d02aa6fc4041e9ddadb09a065aa3e2007d2cdf79a7074c4bac9b07"
+  },
+  "sound/thud/Move.mp3": {
+   "source": "public/sound/thud/Move.mp3",
+   "sha256": "fa981f4f5fb7f6a2d5d8faee7f47858352311d6b7ea43dcd5c46e004a730b25a"
+  },
+  "sound/thud/Capture.mp3": {
+   "source": "public/sound/thud/Capture.mp3",
+   "sha256": "82937b1fc8e453b1aae48501ed02a693dae786d314d76dc3d5c333e84f247b54"
+  },
+  "sound/thud/Check.mp3": {
+   "source": "public/sound/thud/Check.mp3",
+   "sha256": "8761b49a2f21136c056ecb43c1d50b1fda330cb08e67c840d9a10b4564b09aa9"
+  },
+  "sound/thud/Checkmate.mp3": {
+   "source": "public/sound/thud/Check.mp3",
+   "sha256": "8761b49a2f21136c056ecb43c1d50b1fda330cb08e67c840d9a10b4564b09aa9"
+  },
+  "sound/thud/LowTime.mp3": {
+   "source": "public/sound/thud/LowTime.mp3",
+   "sha256": "a96d7f4fe47229785cc167b2d42bf3bf84e4884d4fdc6024ede34b7ee99c8808"
+  },
+  "sound/thud/GenericNotify.mp3": {
+   "source": "public/sound/thud/GenericNotify.mp3",
+   "sha256": "3a9bc8464f6d3c31e2cadc1a6dae21a16c6045e1fecd8950e61a14744310b72a"
+  },
+  "sound/thud/Victory.mp3": {
+   "source": "public/sound/thud/Victory.mp3",
+   "sha256": "ef314543daeffc4d437e85d45be7c9748424fdb5b9a59b72a95cce10aaa8fd9f"
+  },
+  "sound/thud/Defeat.mp3": {
+   "source": "public/sound/thud/Defeat.mp3",
+   "sha256": "6ed57d5847075e10cec444455f8cc9a06014437c4d582ada1d80402f12e10dcb"
+  },
+  "sound/thud/Draw.mp3": {
+   "source": "public/sound/thud/Draw.mp3",
+   "sha256": "9e9bdcee74fd5b02e2179c38e4b508402dce7c92ff2a972834adec8935ed9203"
+  },
+  "sound/woodland/Move.mp3": {
+   "source": "public/sound/woodland/Move.mp3",
+   "sha256": "623dc8c475eca168aee6c5f82652dc66bc6d89ceca2ae68b94ec47224d79551b"
+  },
+  "sound/woodland/Capture.mp3": {
+   "source": "public/sound/woodland/Capture.mp3",
+   "sha256": "7f1a078eea0a1162178f33326388c93a2865ca8eaa23604f6e8d5313408ba726"
+  },
+  "sound/woodland/Check.mp3": {
+   "source": "public/sound/woodland/Check.mp3",
+   "sha256": "75ad314e129b7f4942f353594b6b1df7232f57808dc1335490f796cb8d2a778b"
+  },
+  "sound/woodland/Checkmate.mp3": {
+   "source": "public/sound/woodland/Check.mp3",
+   "sha256": "75ad314e129b7f4942f353594b6b1df7232f57808dc1335490f796cb8d2a778b"
+  },
+  "sound/woodland/LowTime.mp3": {
+   "source": "public/sound/woodland/LowTime.mp3",
+   "sha256": "4f0675ec6cb48eadaea0c9c9d79de3a8a546565d93400714816c50822ca528a8"
+  },
+  "sound/woodland/GenericNotify.mp3": {
+   "source": "public/sound/woodland/GenericNotify.mp3",
+   "sha256": "f81caf116a82769fe484762344b536aa0b310e86d6ed8bd3fe446a5a8c9b4bd4"
+  },
+  "sound/woodland/Victory.mp3": {
+   "source": "public/sound/woodland/Victory.mp3",
+   "sha256": "17e967ddddbf6ad157f067cf2d8a5bc85923970c44ccfc0441c377d5d6074352"
+  },
+  "sound/woodland/Defeat.mp3": {
+   "source": "public/sound/woodland/Defeat.mp3",
+   "sha256": "5a993e5cbffb0e6bfeaa320ebab190d523acd135c5c0187886a1cd22fd35a9c3"
+  },
+  "sound/woodland/Draw.mp3": {
+   "source": "public/sound/woodland/Draw.mp3",
+   "sha256": "50113c9c10f598a06241c04e6ccc58cd171ea69e605cb4f59c120d1f351e54f1"
+  },
+  "sound/robot/Move.mp3": {
+   "source": "public/sound/standard/Move.mp3",
+   "sha256": "3dd52fa3657d876cf40194d2005eddef3364e3b65bc0c508288529ae7bde8485"
+  },
+  "sound/robot/Capture.mp3": {
+   "source": "public/sound/robot/Capture.mp3",
+   "sha256": "a1fb0b354091f7a78032c23135e42aa915c41120226027c20ea839d79f132f2b"
+  },
+  "sound/robot/Check.mp3": {
+   "source": "public/sound/robot/Check.mp3",
+   "sha256": "441b99b60cab4bba9a15de414c9ccc26d36b085c199c9a52c982d6250a785195"
+  },
+  "sound/robot/Checkmate.mp3": {
+   "source": "public/sound/robot/Checkmate.mp3",
+   "sha256": "f25845a2cd8ddd87d4097349ea3ada5a88c935bf26f13203dfb803d7b4a2db61"
+  },
+  "sound/robot/LowTime.mp3": {
+   "source": "public/sound/robot/LowTime.mp3",
+   "sha256": "2e9fa10c0b14ff104ed6d3fb0bc68bb8b805aa8a7594935be39e8ec28e22fb19"
+  },
+  "sound/robot/GenericNotify.mp3": {
+   "source": "public/sound/robot/GenericNotify.mp3",
+   "sha256": "df2a72d0018e0b89833f3801912f582ce0b790acc433b563fb163bca81734cca"
+  },
+  "sound/robot/Victory.mp3": {
+   "source": "public/sound/robot/Victory.mp3",
+   "sha256": "df1670b6129b7aa6715bc9c0e66c265301ef790e3fc9d257ac74b344b9c5fb8b"
+  },
+  "sound/robot/Defeat.mp3": {
+   "source": "public/sound/robot/Defeat.mp3",
+   "sha256": "4c5807b8431fa4c5137f5790230a07d5ae110a3ed254afd7aa0b7d427e271b39"
+  },
+  "sound/robot/Draw.mp3": {
+   "source": "public/sound/robot/Draw.mp3",
+   "sha256": "f1d82f3b49e6ef9a6bf5b5788bab183cfdf271ae780f44fc19a93a9ea91ee61d"
+  }
+ }
+}

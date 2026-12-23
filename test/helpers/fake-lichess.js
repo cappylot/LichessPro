@@ -46,6 +46,13 @@ export class FakeLichess {
     this.tokenExchanges = [];
     this.grantToken = 'lip_alice'; // token handed back by the OAuth code exchange
     this.streams = new Set();
+    this.moveCalls = []; // every move request, including refused ones
+    this.actionCalls = [];
+    this.failMoves = []; // statuses to answer the next moves with; 'lost' plays the move but drops the reply
+    this.moveDelayMs = 0;
+    this.officialMoves = null; // SAN served by /game/export
+    this.streamTokens = [];
+    this.rejectStreamTokens = new Set();
     this.rateLimitNext = 0; // answer 429 for the next N add-time calls
   }
 
@@ -73,6 +80,21 @@ export class FakeLichess {
 
   playMoves(count) {
     for (let i = 0; i < count; i += 1) this.playMove();
+  }
+
+  /** Push a non-gameState event, or patch the state and push that. */
+  send(event) {
+    for (const res of this.streams) res.write(`${JSON.stringify(event)}\n`);
+  }
+
+  patchState(patch) {
+    Object.assign(this.state, patch);
+    this.#broadcast();
+  }
+
+  dropStreams() {
+    for (const res of this.streams) res.destroy();
+    this.streams.clear();
   }
 
   finish(status = 'mate', winner = 'white') {
@@ -159,12 +181,52 @@ export class FakeLichess {
 
     const streamMatch = url.pathname.match(/^\/api\/board\/game\/stream\/(.+)$/);
     if (req.method === 'GET' && streamMatch) {
-      if (!this.tokens[token]) return this.#json(res, 401, { error: 'no such token' });
+      this.streamTokens.push(token);
+      if (!this.tokens[token] || this.rejectStreamTokens.has(token)) {
+        return this.#json(res, 401, { error: 'no such token' });
+      }
       res.writeHead(200, { 'Content-Type': 'application/x-ndjson' });
       res.write(`${JSON.stringify(this.#gameFull())}\n`);
       this.streams.add(res);
       req.on('close', () => this.streams.delete(res));
       return undefined;
+    }
+
+    const moveMatch = url.pathname.match(/^\/api\/board\/game\/([^/]+)\/move\/([^/]+)$/);
+    if (req.method === 'POST' && moveMatch) {
+      const color = this.tokens[token];
+      const uci = moveMatch[2];
+      this.moveCalls.push({ color, uci, addTimeCallsBefore: this.addTimeCalls.length });
+      if (!color) return this.#json(res, 401, { error: 'no such token' });
+      const failure = this.failMoves.shift();
+      if (typeof failure === 'number') return this.#json(res, failure, { error: `fake ${failure}` });
+      if (color !== (this.plies % 2 === 0 ? 'white' : 'black')) {
+        return this.#json(res, 400, { error: 'Not your turn, or game already over' });
+      }
+      setTimeout(() => {
+        this.playMove(uci);
+        if (failure === 'lost') return res.destroy();
+        return this.#json(res, 200, { ok: true });
+      }, this.moveDelayMs);
+      return undefined;
+    }
+
+    const actionMatch = url.pathname.match(/^\/api\/board\/game\/[^/]+\/(.+)$/);
+    if (req.method === 'POST' && actionMatch) {
+      const color = this.tokens[token];
+      if (!color) return this.#json(res, 401, { error: 'no such token' });
+      this.actionCalls.push({ color, action: actionMatch[1] });
+      const side = color[0];
+      if (actionMatch[1] === 'resign') this.finish('resign', color === 'white' ? 'black' : 'white');
+      if (actionMatch[1] === 'draw/yes') this.patchState({ [`${side}draw`]: true });
+      if (actionMatch[1] === 'draw/no') this.patchState({ wdraw: undefined, bdraw: undefined });
+      return this.#json(res, 200, { ok: true });
+    }
+
+    if (req.method === 'GET' && url.pathname.startsWith('/game/export/')) {
+      if (this.officialMoves === null) return this.#json(res, 404, { error: 'not found' });
+      const { status, winner } = this.state;
+      return this.#json(res, 200, { id: this.gameId, status, winner, moves: this.officialMoves });
     }
 
     const addMatch = url.pathname.match(/^\/api\/round\/(.+)\/add-time\/(\d+)$/);

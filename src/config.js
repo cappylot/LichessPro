@@ -91,6 +91,9 @@ export function loadConfig(overrides = {}, env = process.env) {
     oauthClientId: overrides.oauthClientId ?? env.OAUTH_CLIENT_ID ?? 'lichesspro',
     lichessHost: trimSlash(overrides.lichessHost ?? env.LICHESS_HOST ?? 'https://lichess.org'),
     dataDir: path.resolve(overrides.dataDir ?? env.DATA_DIR ?? './.data'),
+    // Where Lichess artwork this project cannot ship is downloaded from; tests
+    // point it at a local server. Undefined means Lichess's own repository.
+    assetSource: overrides.assetSource,
     addTimeIntervalMs: overrides.addTimeIntervalMs ?? int('ADD_TIME_INTERVAL_MS', env.ADD_TIME_INTERVAL_MS, 200),
 
     // In the desktop app the OAuth round trip finishes in the system browser,
