@@ -1,6 +1,6 @@
 {
   "name": "lichesspro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Play Lichess games with multi-period (FIDE-style) time controls by injecting bonus time through the Lichess API.",
   "author": "LichessPro contributors",
   "type": "module",
