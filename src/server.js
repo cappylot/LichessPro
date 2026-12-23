@@ -2,14 +2,14 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Arbiter } from './arbiter.js';
+import { Arbiter, PlayError } from './arbiter.js';
 import { describeTokenProblem, expiryWarning, tokenCreateUrl } from './auth.js';
 import { loadConfig } from './config.js';
-import { LichessClient, LichessError, createPkcePair, randomToken } from './lichess.js';
+import { BOARD_ACTIONS, LichessClient, LichessError, createPkcePair, randomToken } from './lichess.js';
 import { logger } from './log.js';
-import { bothSeatsFilled, seatForOAuth, seatForToken, seatOf } from './seating.js';
+import { HOST_SEAT, bothSeatsFilled, seatForOAuth, seatForToken, seatOf } from './seating.js';
 import { Store, publicView } from './store.js';
-import { describeSpec, normaliseSpec } from './timecontrol.js';
+import { COLORS, describeSpec, normaliseSpec } from './timecontrol.js';
 
 const log = logger('server');
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -68,6 +68,8 @@ export async function startServer(overrides = {}) {
   const pendingAuth = new Map();
   /** Running arbiters: matchId -> { arbiter, abort }. */
   const running = new Map();
+  /** Set once shutdown starts; background work checks it before touching the store. */
+  let closing = null;
 
   // ---------------------------------------------------------------------------
   // Small HTTP helpers
@@ -151,9 +153,13 @@ export async function startServer(overrides = {}) {
   }
 
   function matchPayload(match, clientId) {
+    const you = seatOf(match, clientId);
     return {
       match: publicView(match),
-      you: seatOf(match, clientId),
+      you,
+      // Only the host plays from here. Holding the opponent's token must never
+      // become a way to move their pieces.
+      playAs: you === HOST_SEAT ? (COLORS.find((c) => match.players?.[c]?.seat === HOST_SEAT) ?? null) : null,
       tokenCreateUrl: tokenCreateUrl(config.lichessHost),
     };
   }
@@ -235,6 +241,19 @@ export async function startServer(overrides = {}) {
     return err.message;
   }
 
+  /** Send something the player did to Lichess, and explain a refusal plainly. */
+  async function relay(send) {
+    try {
+      await send();
+    } catch (err) {
+      if (err instanceof PlayError) throw new HttpError(409, err.message);
+      if (err instanceof LichessError && err.status < 500) {
+        throw new HttpError(400, `Lichess refused: ${err.body?.error ?? err.status}`);
+      }
+      throw new HttpError(502, `Could not reach Lichess: ${describeLichessError(err)}`);
+    }
+  }
+
   function launchArbiter(match) {
     if (running.has(match.id)) return running.get(match.id).arbiter;
 
@@ -266,9 +285,34 @@ export async function startServer(overrides = {}) {
         running.delete(match.id);
         if (arbiter.finished) match.status = 'finished';
         store.touch(match.id);
+        void fetchOfficialRecord(match);
       });
 
     return arbiter;
+  }
+
+  /** Matches whose official record has been asked for since startup. */
+  const recordRequested = new Set();
+
+  /**
+   * Once a game is over Lichess publishes its own SAN move list. Until then it
+   * holds back the last three moves, so the page has to derive notation from
+   * the UCI moves on the stream; this replaces that with the real thing.
+   */
+  async function fetchOfficialRecord(match) {
+    if (match.status !== 'finished' || !match.gameId || match.official || recordRequested.has(match.id)) return;
+    recordRequested.add(match.id);
+    try {
+      const game = await client.exportGame(match.seats[HOST_SEAT].token, match.gameId);
+      // 'stop' marks a match finished while the game itself plays on.
+      if (closing || ['created', 'started'].includes(game.status)) return;
+      match.official = { moves: game.moves ?? '' };
+      match.gameStatus = game.status;
+      match.winner = game.winner ?? null;
+      store.touch(match.id);
+    } catch (err) {
+      log.warn(`Could not fetch the final record of ${match.gameId}: ${describeLichessError(err)}`);
+    }
   }
 
   /** Re-attach arbiters to games that were still running when we last stopped. */
@@ -310,6 +354,7 @@ export async function startServer(overrides = {}) {
       const action = segments[3];
 
       if (req.method === 'GET' && !action) {
+        void fetchOfficialRecord(match); // in case the app was closed when the game ended
         return sendJson(res, 200, matchPayload(match, clientId));
       }
 
@@ -362,6 +407,23 @@ export async function startServer(overrides = {}) {
 
         log.info(`Match ${match.id}: seat ${seat} claimed by ${account.username} via pasted token`);
         return sendJson(res, 200, { ...matchPayload(match, clientId), warning: expiryWarning(info) });
+      }
+
+      if (req.method === 'POST' && (action === 'move' || action === 'action')) {
+        if (seatOf(match, clientId) !== HOST_SEAT) throw new HttpError(403, 'Only the host can play from this app');
+        const arbiter = running.get(match.id)?.arbiter;
+        if (!arbiter) throw new HttpError(409, 'There is no live game to play in');
+        const body = await readJsonBody(req);
+
+        if (action === 'move') {
+          if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(body.uci ?? '')) throw new HttpError(400, 'uci must be a move like e2e4');
+          if (!Number.isInteger(body.ply)) throw new HttpError(400, 'ply must be an integer');
+          await relay(() => arbiter.play(HOST_SEAT, body.uci, body.ply));
+        } else {
+          if (!Object.hasOwn(BOARD_ACTIONS, body.action)) throw new HttpError(400, 'Unknown action');
+          await relay(() => arbiter.act(HOST_SEAT, body.action));
+        }
+        return sendJson(res, 200, { ok: true });
       }
 
       if (req.method === 'POST' && action === 'topup') {
@@ -546,7 +608,6 @@ p{color:#a7a199;margin:0}.mark{font-size:2.5rem;color:#7fa650;line-height:1}</st
   log.info(`LichessPro listening on ${config.publicUrl}`);
   if (config.lichessHost !== 'https://lichess.org') log.warn(`Using Lichess host ${config.lichessHost}`);
 
-  let closing = null;
   const close = () =>
     (closing ??= (async () => {
       for (const { abort } of running.values()) abort();

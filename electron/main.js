@@ -54,7 +54,7 @@ async function main() {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 900,
+    width: 1180, // room for the board with the clocks and move list beside it
     height: 940,
     minWidth: 420,
     minHeight: 480,

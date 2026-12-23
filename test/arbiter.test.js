@@ -229,3 +229,98 @@ describe('Arbiter bonus delivery', () => {
     assert.equal(h.record.deliveries['white:40'].done, false);
   });
 });
+
+describe('playing from the app', () => {
+  test('sends the host move with the host token and learns the result from the stream', async () => {
+    const h = await harness();
+    after(h.stop);
+
+    await h.arbiter.play('a', 'e2e4', 0);
+    assert.deepEqual(h.fake.moveCalls.map(({ color, uci }) => [color, uci]), [['white', 'e2e4']]);
+    await waitFor(() => h.record.moves === 'e2e4', { label: 'move on the stream' });
+    assert.equal(h.record.sideToMove, 'black');
+  });
+
+  test('a move made in an outdated position never reaches Lichess', async () => {
+    const h = await harness({ plies: 2 });
+    after(h.stop);
+    await assert.rejects(() => h.arbiter.play('a', 'e2e4', 0), /position has changed/);
+    assert.equal(h.fake.moveCalls.length, 0);
+  });
+
+  test('a refusal is reported at once, not retried', async () => {
+    const h = await harness({ plies: 1 }); // Black to move
+    after(h.stop);
+    await assert.rejects(() => h.arbiter.play('a', 'e2e4', 1), /Not your turn/);
+    assert.equal(h.fake.moveCalls.length, 1);
+  });
+
+  test('retries a move through a rate limit and a server error', async () => {
+    const h = await harness();
+    after(h.stop);
+    h.fake.failMoves = [429, 502];
+    await h.arbiter.play('a', 'e2e4', 0);
+    assert.equal(h.fake.moveCalls.length, 3);
+    assert.equal(h.fake.plies, 1);
+  });
+
+  test('a move whose reply was lost counts as played, and is played once', async () => {
+    const h = await harness({ sleep: realSleep });
+    after(h.stop);
+    h.fake.failMoves = ['lost'];
+    await h.arbiter.play('a', 'e2e4', 0);
+    assert.equal(h.fake.plies, 1);
+  });
+
+  test('bonus calls on the host token wait while the host is moving', async () => {
+    // Black completes move 40, so the host's token starts paying Black at the
+    // very moment it is the host's turn to move.
+    const h = await harness({ plies: 79, intervalMs: 20, sleep: realSleep });
+    after(h.stop);
+    h.fake.playMove();
+    const paidByHost = () => h.fake.addTimeCalls.filter((c) => c.giver === 'white').length;
+    await waitFor(() => paidByHost() >= 2, { label: 'delivery under way' });
+
+    h.fake.moveDelayMs = 200;
+    const before = paidByHost();
+    await h.arbiter.play('a', 'e2e4', 80);
+    // One call may already have been on the wire when the move was made.
+    assert.ok(paidByHost() - before <= 1, `${paidByHost() - before} bonus calls overlapped the move`);
+
+    await waitFor(() => h.record.deliveries['black:40'].done, { label: 'bonus to resume' });
+    assert.equal(h.record.deliveries['black:40'].deliveredSeconds, 1800);
+  });
+
+  test('keeps streaming as the host after a dropped connection', async () => {
+    // Streaming as the opponent would tell Lichess the host has left the game.
+    const h = await harness();
+    after(h.stop);
+    h.fake.dropStreams();
+    await waitFor(() => h.fake.streamTokens.length === 2, { label: 'reconnect' });
+    await waitFor(() => h.record.stream === 'live', { label: 'resync' });
+    assert.deepEqual(h.fake.streamTokens, ['token-alice', 'token-alice']);
+  });
+
+  test('falls back to the other token when Lichess refuses the host token', async () => {
+    const h = await harness();
+    after(h.stop);
+    h.fake.rejectStreamTokens.add('token-alice');
+    h.fake.dropStreams();
+    await waitFor(() => h.fake.streamTokens.at(-1) === 'token-bob', { label: 'fallback' });
+  });
+
+  test('records offers, the first-move countdown and a departed opponent', async () => {
+    const h = await harness();
+    after(h.stop);
+    h.fake.patchState({ bdraw: true, wtakeback: true, expiration: { idleMillis: 5000, millisToMove: 30_000 } });
+    h.fake.send({ type: 'opponentGone', gone: true, claimWinInSeconds: 60 });
+    await waitFor(() => h.record.opponentGone, { label: 'opponentGone' });
+    assert.equal(h.record.drawOffer, 'black');
+    assert.equal(h.record.takebackOffer, 'white');
+    assert.equal(h.record.firstMoveMs, 25_000);
+    assert.ok(h.record.opponentGone.claimAt > Date.now() + 50_000);
+
+    h.fake.send({ type: 'opponentGone', gone: false });
+    await waitFor(() => h.record.opponentGone === null, { label: 'opponent back' });
+  });
+});

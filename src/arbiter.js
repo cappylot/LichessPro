@@ -2,7 +2,10 @@ import { LichessError } from './lichess.js';
 import { logger } from './log.js';
 import { COLORS, chunkBonus, countPlies, duePeriods, opposite, plannedTotal, sideToMove } from './timecontrol.js';
 
-const STREAM_IDLE_TIMEOUT_MS = 30_000; // Lichess keep-alives arrive every ~7s.
+// Lichess keep-alives arrive every ~7s. Two missed ones means the socket is dead,
+// and someone may be playing off this stream with their clock running.
+const STREAM_IDLE_TIMEOUT_MS = 16_000;
+const MOVE_RETRY_DELAYS_MS = [250, 500, 1000, 2000];
 const MAX_CHUNK_ATTEMPTS = 20;
 
 const sleepDefault = (ms, signal) =>
@@ -15,8 +18,20 @@ const sleepDefault = (ms, signal) =>
     }, { once: true });
   });
 
+/** A move or action refused here, before it reached Lichess. */
+export class PlayError extends Error {}
+
+const playerInfo = (player, seat) => ({
+  username: player.name ?? player.id,
+  title: player.title ?? null,
+  rating: player.rating ?? null,
+  provisional: Boolean(player.provisional),
+  seat,
+});
+
 /**
- * Watches one Lichess game and hands out bonus time at the configured moves.
+ * Watches one Lichess game, hands out bonus time at the configured moves, and
+ * relays the host's own moves when they play from this app.
  *
  * Two facts drive the whole design:
  *
@@ -52,6 +67,14 @@ export class Arbiter {
    * events would queue the same bonus again and pay it twice.
    */
   #inFlight = new Set();
+  /**
+   * token -> moves and other player actions currently in flight on it. The
+   * host's token both plays their moves and pays their opponent's bonus, and
+   * Lichess wants one request at a time per token, so the bonus lane gives way.
+   */
+  #urgent = new Map();
+  /** Seat whose token carries the current stream; `opponentGone` is relative to it. */
+  #streamSeat = null;
 
   /**
    * @param {object} opts
@@ -120,26 +143,38 @@ export class Arbiter {
    * `signal` aborts. Reconnects with backoff; on every reconnect the fresh
    * `gameFull` event re-synchronises state, so a bonus missed while
    * disconnected is delivered as soon as the stream is back.
+   *
+   * The host's token (the first seat) carries the stream for as long as Lichess
+   * accepts it. An open Board stream is what marks a player as present, so
+   * streaming as the opponent while the host plays in this app would make the
+   * host look gone and let their opponent claim the win. The other seat is only
+   * a fallback for a token Lichess refuses outright.
    */
   async run(signal) {
     let attempt = 0;
+    let seatIndex = 0;
     const seatKeys = Object.keys(this.seats);
 
     while (!this.finished && !signal.aborted) {
-      // Alternate tokens across reconnects: if one player's token has been
-      // revoked, the other can still carry the stream.
-      const seatKey = seatKeys[attempt % seatKeys.length];
+      const seatKey = seatKeys[seatIndex % seatKeys.length];
       const token = this.seats[seatKey]?.token;
       if (!token) throw new Error(`No token for seat ${seatKey}`);
 
       try {
-        await this.#consumeStream(token, signal);
-        attempt = 0;
+        this.#streamSeat = seatKey;
+        await this.#consumeStream(token, signal, () => {
+          attempt = 0;
+        });
+        if (this.finished || signal.aborted) break;
+        throw new Error('closed by Lichess');
       } catch (err) {
         if (signal.aborted) break;
         if (this.finished) break;
+        if (err instanceof LichessError && !err.isRateLimit && err.status < 500) seatIndex += 1;
         attempt += 1;
-        const wait = Math.min(30_000, 1000 * 2 ** Math.min(attempt, 5));
+        const wait = Math.min(30_000, 1000 * 2 ** Math.min(attempt - 1, 5));
+        this.record.stream = 'reconnecting';
+        this.record.opponentGone = null;
         this.#note('warn', `Game stream dropped (${err.message}); reconnecting in ${Math.round(wait / 1000)}s`, {
           attempt,
         });
@@ -152,7 +187,7 @@ export class Arbiter {
     }
   }
 
-  async #consumeStream(token, signal) {
+  async #consumeStream(token, signal, onSynced) {
     const streamAbort = new AbortController();
     const onOuterAbort = () => streamAbort.abort(signal.reason);
     signal.addEventListener('abort', onOuterAbort, { once: true });
@@ -173,6 +208,7 @@ export class Arbiter {
       });
       for await (const event of events) {
         kick();
+        if (event.type === 'gameFull') onSynced();
         await this.#onEvent(event);
         if (this.finished) break;
       }
@@ -186,16 +222,34 @@ export class Arbiter {
   async #onEvent(event) {
     switch (event.type) {
       case 'gameFull':
+        this.record.stream = 'live';
         this.#learnColors(event);
         this.#applyState(event.state);
         break;
       case 'gameState':
         this.#applyState(event);
         break;
+      case 'opponentGone':
+        this.#onOpponentGone(event);
+        return;
       default:
-        return; // chatLine / opponentGone are not our business
+        return; // chatLine is not our business
     }
     await this.#reconcile();
+  }
+
+  /** Only meaningful to the host, so ignored when streaming as their opponent. */
+  #onOpponentGone(event) {
+    if (this.#streamSeat !== Object.keys(this.seats)[0]) return;
+    this.#touch({
+      opponentGone: event.gone
+        ? {
+            // An absolute time, so a page opened later still counts down right.
+            claimAt:
+              typeof event.claimWinInSeconds === 'number' ? Date.now() + event.claimWinInSeconds * 1000 : null,
+          }
+        : null,
+    });
   }
 
   /** Map colours to seats using the immutable player info in `gameFull`. */
@@ -217,8 +271,8 @@ export class Arbiter {
     this.#touch({
       colorSeat: mapping,
       players: {
-        white: { username: full.white?.name ?? full.white?.id, seat: mapping.white },
-        black: { username: full.black?.name ?? full.black?.id, seat: mapping.black },
+        white: playerInfo(full.white, mapping.white),
+        black: playerInfo(full.black, mapping.black),
       },
     });
   }
@@ -228,11 +282,19 @@ export class Arbiter {
     this.plies = countPlies(state.moves);
     this.clocks = { white: state.wtime ?? null, black: state.btime ?? null };
 
+    const offer = (kind) => (state[`w${kind}`] ? 'white' : state[`b${kind}`] ? 'black' : null);
+
     this.#touch({
+      moves: state.moves ?? '',
       plies: this.plies,
       movesCompleted: { white: Math.ceil(this.plies / 2), black: Math.floor(this.plies / 2) },
       sideToMove: sideToMove(this.plies),
       clocks: this.clocks,
+      // Lichess reports time left as of now; the page counts on from here.
+      clocksAt: Date.now(),
+      firstMoveMs: state.expiration ? state.expiration.millisToMove - state.expiration.idleMillis : null,
+      drawOffer: offer('draw'),
+      takebackOffer: offer('takeback'),
       gameStatus: state.status ?? this.record.gameStatus,
       winner: state.winner ?? null,
     });
@@ -259,8 +321,70 @@ export class Arbiter {
 
     if (state.status && state.status !== 'started' && state.status !== 'created') {
       this.finished = true;
+      this.record.opponentGone = null;
       this.#note('info', `Game finished: ${state.status}${state.winner ? ` (${state.winner} wins)` : ''}`);
     }
+  }
+
+  /** Run `work` ahead of any bonus being paid with the same token. */
+  async #urgently(token, work) {
+    const active = this.#urgent.get(token) ?? new Set();
+    this.#urgent.set(token, active);
+    const promise = work();
+    active.add(promise);
+    try {
+      return await promise;
+    } finally {
+      active.delete(promise);
+    }
+  }
+
+  async #yieldToPlayer(token) {
+    const active = this.#urgent.get(token);
+    while (active?.size) await Promise.allSettled([...active]);
+  }
+
+  #playerToken(seat) {
+    if (this.finished) throw new PlayError('The game is over');
+    if (!this.colorSeat) throw new PlayError('Still connecting to the game on Lichess');
+    return this.seats[seat].token;
+  }
+
+  /**
+   * Play `uci` for `seat`. Lichess alone decides whether it is legal; the board
+   * changes when the move comes back on the stream, not when this resolves.
+   *
+   * @param {number} ply half-moves already played in the position the player was
+   *        looking at. Rejecting a mismatch keeps a stale page, or a retry of a
+   *        move that did land, from playing into a different position.
+   */
+  async play(seat, uci, ply) {
+    const token = this.#playerToken(seat);
+    if (ply !== this.plies) throw new PlayError('The position has changed since you made that move');
+
+    await this.#urgently(token, async () => {
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          return await this.client.boardMove(token, this.gameId, uci);
+        } catch (err) {
+          // After a lost response the move may have been played all the same, in
+          // which case the retry is refused. The stream has the truth.
+          if (this.plies > ply) return undefined;
+          const transient = !(err instanceof LichessError) || err.isRateLimit || err.status >= 500;
+          const canRetry = transient && attempt < MOVE_RETRY_DELAYS_MS.length;
+          if (!canRetry && attempt === 0) throw err;
+          await this.sleep(MOVE_RETRY_DELAYS_MS[Math.min(attempt, MOVE_RETRY_DELAYS_MS.length - 1)]);
+          if (this.plies > ply) return undefined;
+          if (!canRetry || this.finished) throw err;
+        }
+      }
+    });
+  }
+
+  /** Resign, offer or answer a draw, and so on. See `BOARD_ACTIONS`. */
+  async act(seat, action) {
+    const token = this.#playerToken(seat);
+    await this.#urgently(token, () => this.client.boardAction(token, this.gameId, action));
   }
 
   /** Queue any bonus that is now owed and not yet fully delivered. */
@@ -386,6 +510,7 @@ export class Arbiter {
         this.onChange();
         return;
       }
+      await this.#yieldToPlayer(giverToken);
       await this.#addTimeWithRetry(giverToken, seconds, job);
       rec.calls += 1;
       rec.deliveredSeconds += seconds;

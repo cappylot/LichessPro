@@ -12,8 +12,10 @@ Lichess challenges only accept `base + increment`. This app fills the gap: it
 starts a normal 90+30 game between you and a friend, watches it live, and hands
 each player their extra 30 minutes the instant they complete move 40.
 
-You play the game in the **normal Lichess web or mobile interface**. This app is
-only the arbiter standing next to the board.
+The host plays **right here in the app**, on a board with both clocks beside it and
+the move list between them, as on Lichess. The opponent plays on Lichess as usual.
+The host can switch to the Lichess site or mobile app at any point, since both show
+the same game.
 
 ---
 
@@ -24,7 +26,7 @@ only the arbiter standing next to the board.
                                     ├ LichessPro                     ▼
   opponent's token ── pasted in ────┘  (the app) ─ POST add-time ► lichess.org
                                                                      │
-                       both players play in the normal Lichess UI ◄───┘
+      host plays in LichessPro (or on Lichess), opponent on Lichess ◄─┘
 ```
 
 Only the **host** runs the app. Their opponent installs nothing.
@@ -39,4 +41,26 @@ Only the **host** runs the app. Their opponent installs nothing.
 4. The arbiter opens the Board API game stream and counts half-moves.
 5. When a player completes the control move, the arbiter delivers their bonus and
    verifies it landed on the clock.
-    
+
+---
+
+## Where each thing on the board comes from
+
+Lichess is the source of truth. A move you make is sent to Lichess and shown as
+pending until Lichess reports it back; if Lichess refuses it, it is taken back.
+
+| From Lichess | Worked out locally, because the API does not expose it |
+| --- | --- |
+| Moves, and the time left on both clocks | The countdown between two Lichess updates |
+| Result, draw and takeback offers, first-move timer, opponent left | Legal-move dots, check highlight and the board itself |
+| Move notation once the game is over | Move notation during the game |
+
+During a game Lichess offers notation and positions only three moves late, as an
+anti-cheating measure, so those are derived from its live move list instead.
+
+---
+
+## Third-party code
+
+- `public/vendor/chess.js`: [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause
+- `public/pieces/`: chess pieces by Colin M.L. Burnett, used under the BSD license

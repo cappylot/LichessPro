@@ -14,6 +14,24 @@ export class LichessError extends Error {
   }
 }
 
+/**
+ * In-game actions a Board API player can take, mapped to their endpoint path.
+ * "yes" both makes an offer and accepts the opponent's; "no" declines.
+ */
+export const BOARD_ACTIONS = {
+  abort: 'abort',
+  resign: 'resign',
+  'draw-yes': 'draw/yes',
+  'draw-no': 'draw/no',
+  'takeback-yes': 'takeback/yes',
+  'takeback-no': 'takeback/no',
+  'claim-victory': 'claim-victory',
+  'claim-draw': 'claim-draw',
+};
+
+/** A move or resignation must fail visibly, not hang on a dead socket. */
+const PLAY_TIMEOUT_MS = 8_000;
+
 function base64url(buf) {
   return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
@@ -174,5 +192,36 @@ export class LichessClient {
       stream: true,
     });
     yield* readNdjson(res.body, { onActivity });
+  }
+
+  /** Play a move, in UCI, as the owner of `token`. */
+  async boardMove(token, gameId, uci) {
+    await this.#request(`/api/board/game/${encodeURIComponent(gameId)}/move/${encodeURIComponent(uci)}`, {
+      method: 'POST',
+      token,
+      signal: AbortSignal.timeout(PLAY_TIMEOUT_MS),
+    });
+  }
+
+  /** @param {keyof typeof BOARD_ACTIONS} action */
+  async boardAction(token, gameId, action) {
+    await this.#request(`/api/board/game/${encodeURIComponent(gameId)}/${BOARD_ACTIONS[action]}`, {
+      method: 'POST',
+      token,
+      signal: AbortSignal.timeout(PLAY_TIMEOUT_MS),
+    });
+  }
+
+  /**
+   * Lichess's own record of a game, whose `moves` are in SAN.
+   *
+   * Only useful once the game is over: for ongoing games Lichess withholds the
+   * last three moves here, as an anti-cheating measure.
+   */
+  async exportGame(token, gameId) {
+    const res = await this.#request(`/game/export/${encodeURIComponent(gameId)}?moves=true&clocks=false&evals=false`, {
+      token,
+    });
+    return res.json();
   }
 }
