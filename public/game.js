@@ -7,9 +7,24 @@
  */
 import { createBoard } from './board.js';
 import { api, clear, el, fill, setClass, setText } from './dom.js';
-import { Replay, clockNow, describeResult, formatClock, isOngoing, runningClock } from './play.js';
+import {
+  LowTimeAlarm,
+  Replay,
+  clockNow,
+  describeResult,
+  formatClock,
+  isOngoing,
+  lowTimeMs,
+  resultSound,
+  runningClock,
+  soundsFor,
+} from './play.js';
+import { prefs } from './prefs.js';
+import { loadSounds, play } from './sound.js';
 
-const LOW_CLOCK_MS = 60_000;
+const FIRST_MOVE_WARNING_MS = 8_000;
+// Keeps the result jingle clear of the checkmate sound, as Lichess does.
+const MATE_JINGLE_DELAY_MS = 600;
 const CONFIRM_MS = 5_000;
 const capital = (word) => word[0].toUpperCase() + word.slice(1);
 const opposite = (color) => (color === 'white' ? 'black' : 'white');
@@ -40,7 +55,7 @@ function buildPlayerBar(position) {
       const ms = clockNow(match, color, elapsed);
       setText(clock, formatClock(ms));
       setClass(clock, 'is-running', runningClock(match) === color);
-      setClass(clock, 'is-low', ms !== null && ms < LOW_CLOCK_MS);
+      setClass(clock, 'is-low', ms !== null && ms < lowTimeMs(match.spec.base));
     },
   };
 }
@@ -120,6 +135,8 @@ export function buildPlayPanel(matchId) {
   let pending = null; // { uci, position, moves, sentAt }, sent but not yet reported by Lichess
   let failure = null; // { text, moves }
   let drawnKey = null;
+  const lowTime = new LowTimeAlarm();
+  let warnedFirstMove = false;
 
   const board = createBoard({ onMove: sendMove, isPromotion: (from, to) => replay.isPromotion(from, to) });
   const bars = { top: buildPlayerBar('top'), bottom: buildPlayerBar('bottom') };
@@ -152,7 +169,9 @@ export function buildPlayPanel(matchId) {
   });
 
   function view(ply) {
+    const from = viewed;
     viewed = Math.min(Math.max(ply, 0), replay.ply);
+    if (viewed === from + 1) soundsFor(replay.positions[viewed]).forEach(play);
     render();
   }
 
@@ -163,6 +182,7 @@ export function buildPlayPanel(matchId) {
     const mine = { uci, position: replay.preview(uci), moves: match.moves, sentAt: Date.now() };
     pending = mine;
     failure = null;
+    play(mine.position.capture ? 'Capture' : 'Move');
     render();
     try {
       await api(`/api/matches/${matchId}/move`, {
@@ -290,9 +310,35 @@ export function buildPlayPanel(matchId) {
     return flipped ? opposite(natural) : natural;
   };
 
+  function soundClockWarnings(elapsed) {
+    const { match, playAs } = state;
+    if (!playAs) return;
+    if (runningClock(match) === playAs) {
+      const ms = clockNow(match, playAs, elapsed);
+      if (ms !== null && lowTime.check(ms, lowTimeMs(match.spec.base), performance.now())) play('LowTime');
+    } else if (isOngoing(match) && match.firstMoveMs !== null && match.sideToMove === playAs && !warnedFirstMove) {
+      if (match.firstMoveMs - match.clockAgeMs - elapsed >= FIRST_MOVE_WARNING_MS) return;
+      warnedFirstMove = true;
+      play('LowTime');
+    }
+  }
+
+  /** Only for what happened while this page was open, never for catching up. */
+  function soundUpdate(before, match, wasPending) {
+    const mate = match.gameStatus === 'mate';
+    if (before.moves !== match.moves && match.plies > before.plies) {
+      const sounds = soundsFor(replay.positions[replay.ply]);
+      // Our own move was already heard when it was made.
+      sounds.slice(wasPending && match.plies === before.plies + 1 ? 1 : 0).forEach(play);
+    }
+    const jingle = isOngoing(before) ? resultSound(match, state.playAs) : null;
+    if (jingle) setTimeout(play, mate ? MATE_JINGLE_DELAY_MS : 0, jingle);
+  }
+
   function tick() {
     if (!state) return;
     const elapsed = performance.now() - receivedAt;
+    soundClockWarnings(elapsed);
     bars.top.tick(state.match, opposite(orientation()), elapsed);
     bars.bottom.tick(state.match, orientation(), elapsed);
     drawOffer();
@@ -302,6 +348,7 @@ export function buildPlayPanel(matchId) {
     setClass(status, 'is-bad', tone === 'is-bad');
   }
   setInterval(tick, 100);
+  loadSounds(prefs.sound).catch((err) => console.warn(`Sounds unavailable: ${err.message}`));
 
   function render() {
     const { match, playAs } = state;
@@ -345,7 +392,9 @@ export function buildPlayPanel(matchId) {
     root,
     update(next) {
       const wasLatest = viewed === replay.ply;
-      const previousMoves = state?.match.moves;
+      const before = state?.match;
+      const previousMoves = before?.moves;
+      const wasPending = pending !== null;
       state = next;
       receivedAt = performance.now();
 
@@ -361,6 +410,7 @@ export function buildPlayPanel(matchId) {
       if (wasLatest || match.moves !== previousMoves) viewed = replay.ply;
       viewed = Math.min(viewed, replay.ply);
       moves.setResult(describeResult(match));
+      if (before) soundUpdate(before, match, wasPending);
       render();
     },
   };

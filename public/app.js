@@ -15,6 +15,8 @@
 
 import { api, clear, el, fill, setClass, setText } from './dom.js';
 import { buildPlayPanel } from './game.js';
+import { applySavedPrefs } from './prefs.js';
+import { mountSettings } from './settings.js';
 
 // ---------------------------------------------------------------------------
 // Formatting
@@ -766,6 +768,9 @@ function subscribe(matchId, update) {
   });
   // EventSource reconnects on its own; the next push re-syncs the whole state.
 }
+
+applySavedPrefs();
+mountSettings(document.querySelector('.topbar'));
 
 const root = document.getElementById('root');
 const matchId = window.location.pathname.startsWith('/m/') ? window.location.pathname.slice(3) : null;

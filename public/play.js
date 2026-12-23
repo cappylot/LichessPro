@@ -37,7 +37,7 @@ function snapshot(chess, move) {
     pieces.set(cell.square, cell.color + cell.type.toUpperCase());
     if (inCheck && cell.type === 'k' && cell.color === chess.turn()) checked = cell.square;
   }
-  return { pieces, lastMove: move ? [move.from, move.to] : null, check: checked, san: move?.san ?? null };
+  return { pieces, lastMove: move ? [move.from, move.to] : null, check: checked, san: move?.san ?? null, capture: Boolean(move?.captured) };
 }
 
 /**
@@ -125,6 +125,49 @@ export function clockNow(match, color, elapsedMs) {
   if (typeof reported !== 'number') return null;
   if (runningClock(match) !== color) return reported;
   return Math.max(0, reported - match.clockAgeMs - elapsedMs);
+}
+
+/** Sounds for reaching `position`, as Lichess plays them: the move, then what it did. */
+export function soundsFor(position) {
+  if (!position.lastMove) return [];
+  const sounds = [position.capture ? 'Capture' : 'Move'];
+  if (position.san.includes('#')) sounds.push('Checkmate');
+  else if (position.check) sounds.push('Check');
+  return sounds;
+}
+
+/** The jingle for a finished game, or null if none is due. */
+export function resultSound(match, playAs) {
+  if (!playAs || match.plies < 2 || !describeResult(match)) return null;
+  if (!match.winner) return 'Draw';
+  return match.winner === playAs ? 'Victory' : 'Defeat';
+}
+
+/** Lichess's threshold: an eighth of the base time, but between 10s and 60s. */
+export function lowTimeMs(baseSeconds) {
+  const seconds = baseSeconds < 60 ? Math.max(2, baseSeconds * 0.2) : Math.max(10, baseSeconds * 0.125);
+  return Math.min(60, seconds) * 1000;
+}
+
+/**
+ * Rings once when the clock runs low, and not again until it has recovered well
+ * clear of the threshold, so an increment does not set it off every move.
+ */
+export class LowTimeAlarm {
+  #armed = true;
+  #quietUntil = 0;
+
+  /** @returns {boolean} whether to ring now */
+  check(ms, thresholdMs, now) {
+    if (!this.#armed) {
+      if (ms > 1.5 * thresholdMs) this.#armed = true;
+      return false;
+    }
+    if (ms >= thresholdMs || now < this.#quietUntil) return false;
+    this.#armed = false;
+    this.#quietUntil = now + 20_000;
+    return true;
+  }
 }
 
 /** 1:30:00 · 05:00 · 00:09.4 — tenths in the last ten seconds, as on Lichess. */

@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import test, { describe } from 'node:test';
-import { Replay, clockNow, describeResult, formatClock, runningClock } from '../public/play.js';
+import {
+  LowTimeAlarm,
+  Replay,
+  clockNow,
+  describeResult,
+  formatClock,
+  lowTimeMs,
+  resultSound,
+  runningClock,
+  soundsFor,
+} from '../public/play.js';
 
 const sans = (replay) => replay.positions.slice(1).map((p) => p.san);
 
@@ -102,5 +112,47 @@ describe('describeResult', () => {
     });
     assert.deepEqual(describeResult({ gameStatus: 'stalemate' }), { score: '½-½', text: 'Stalemate • Draw' });
     assert.equal(describeResult({ gameStatus: 'aborted' }).score, null);
+  });
+});
+
+describe('sounds', () => {
+  const heard = (moves) => {
+    const replay = new Replay();
+    replay.sync({ moves });
+    return soundsFor(replay.positions.at(-1));
+  };
+
+  test('a move sounds like what it does', () => {
+    assert.deepEqual(heard(''), []);
+    assert.deepEqual(heard('e2e4'), ['Move']);
+    assert.deepEqual(heard('e2e4 d7d5 e4d5'), ['Capture']);
+    assert.deepEqual(heard('e2e4 a7a6 e4e5 d7d5 e5d6'), ['Capture'], 'en passant');
+    assert.deepEqual(heard('e2e4 f7f6 d1h5'), ['Move', 'Check']);
+    assert.deepEqual(heard('f2f3 e7e5 g2g4 d8h4'), ['Move', 'Checkmate']);
+  });
+
+  test('the result is heard from the player\'s side, and only by a player', () => {
+    const over = { gameStatus: 'mate', winner: 'white', plies: 30 };
+    assert.equal(resultSound(over, 'white'), 'Victory');
+    assert.equal(resultSound(over, 'black'), 'Defeat');
+    assert.equal(resultSound({ gameStatus: 'draw', plies: 30 }, 'white'), 'Draw');
+    assert.equal(resultSound(over, null), null);
+    assert.equal(resultSound({ gameStatus: 'aborted', plies: 1 }, 'white'), null);
+    assert.equal(resultSound({ gameStatus: 'started', plies: 30 }, 'white'), null);
+  });
+
+  test('low time follows the Lichess threshold', () => {
+    assert.deepEqual([5400, 180, 60, 30].map(lowTimeMs), [60_000, 22_500, 10_000, 6_000]);
+  });
+
+  test('the low-time alarm rings once, and again only after a real recovery', () => {
+    const alarm = new LowTimeAlarm();
+    assert.equal(alarm.check(61_000, 60_000, 0), false);
+    assert.equal(alarm.check(59_000, 60_000, 1000), true);
+    assert.equal(alarm.check(58_000, 60_000, 2000), false);
+    assert.equal(alarm.check(80_000, 60_000, 3000), false); // an increment is not a recovery
+    assert.equal(alarm.check(59_000, 60_000, 30_000), false);
+    assert.equal(alarm.check(1_800_000, 60_000, 31_000), false); // a bonus is
+    assert.equal(alarm.check(59_000, 60_000, 60_000), true);
   });
 });

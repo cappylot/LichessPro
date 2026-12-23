@@ -60,7 +60,25 @@ anti-cheating measure, so those are derived from its live move list instead.
 
 ---
 
-## Third-party code
+## Boards, pieces and sounds
+
+**Board & sound** in the top bar offers the same 2D boards, piece sets and sounds
+as Lichess. Sounds play when Lichess would play them: moves, captures, checks,
+low time and the result.
+
+Sets with an open license ship with the app. The rest, including Lichess's
+default "Standard" sounds, may not be redistributed here. The app downloads those
+from [Lichess's repository](https://github.com/lichess-org/lila) on GitHub the
+first time they are needed, checks them against a recorded checksum, and keeps
+them in its data folder. Opening the menu fetches their thumbnails the same way.
+
+To pick up newer versions, run `node scripts/update-lichess-assets.js <lila checkout>`.
+
+---
+
+## Third-party code and artwork
 
 - `public/vendor/chess.js`: [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause
-- `public/pieces/`: chess pieces by Colin M.L. Burnett, used under the BSD license
+- `public/assets/`: Lichess's boards, piece sets and sounds, each under its own
+  license. See [`public/assets/LICENSES.md`](public/assets/LICENSES.md); the MIT
+  license of this project does not cover them.

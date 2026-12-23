@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Arbiter, PlayError } from './arbiter.js';
+import { LichessAssets } from './assets.js';
 import { describeTokenProblem, expiryWarning, tokenCreateUrl } from './auth.js';
 import { loadConfig } from './config.js';
 import { BOARD_ACTIONS, LichessClient, LichessError, createPkcePair, randomToken } from './lichess.js';
@@ -19,6 +20,10 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.mp3': 'audio/mpeg',
   '.ico': 'image/x-icon',
 };
 
@@ -58,6 +63,7 @@ export async function startServer(overrides = {}) {
   const config = loadConfig({ ...overrides, port });
 
   const store = new Store(config.dataDir);
+  const assets = new LichessAssets({ cacheDir: path.join(config.dataDir, 'assets'), source: config.assetSource });
   const client = new LichessClient({
     host: config.lichessHost,
     clientId: config.oauthClientId,
@@ -570,12 +576,21 @@ p{color:#a7a199;margin:0}.mark{font-size:2.5rem;color:#7fa650;line-height:1}</st
     const filePath = path.join(PUBLIC_DIR, path.normalize(requested).replace(/^(\.\.[/\\])+/, ''));
     if (!filePath.startsWith(PUBLIC_DIR)) throw new HttpError(403, 'Forbidden');
 
-    try {
-      const body = await fs.readFile(filePath);
-      return send(res, 200, body, { 'Content-Type': MIME[path.extname(filePath)] ?? 'application/octet-stream' });
-    } catch {
-      throw new HttpError(404, 'Not found');
+    const headers = { 'Content-Type': MIME[path.extname(filePath)] ?? 'application/octet-stream' };
+    const isAsset = url.pathname.startsWith('/assets/');
+    if (isAsset) headers['Cache-Control'] = 'private, max-age=86400';
+
+    let body = await fs.readFile(filePath).catch(() => null);
+    if (!body && isAsset) {
+      try {
+        body = await assets.get(url.pathname.slice('/assets/'.length));
+      } catch (err) {
+        log.warn(`Could not download a Lichess asset: ${err.message}`);
+        throw new HttpError(502, 'Could not download this from Lichess');
+      }
     }
+    if (!body) throw new HttpError(404, 'Not found');
+    return send(res, 200, body, headers);
   }
 
   const handleRequest = async (req, res) => {
@@ -587,7 +602,7 @@ p{color:#a7a199;margin:0}.mark{font-size:2.5rem;color:#7fa650;line-height:1}</st
       return await serveStatic(req, res, url);
     } catch (err) {
       const status = err.status ?? 500;
-      if (status >= 500) log.error(`${req.method} ${url.pathname} -> ${status}: ${err.stack ?? err.message}`);
+      if (status >= 500 && !url.pathname.startsWith('/assets/')) log.error(`${req.method} ${url.pathname} -> ${status}: ${err.stack ?? err.message}`);
       if (res.headersSent) return res.end();
       if (url.pathname.startsWith('/api/')) return sendJson(res, status, { error: err.message });
       return send(res, status, err.message, { 'Content-Type': 'text/plain; charset=utf-8' });
